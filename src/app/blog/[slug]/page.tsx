@@ -48,6 +48,8 @@ async function getPost(slug: string) {
   }
 }
 
+export const dynamicParams = false
+
 export async function generateStaticParams() {
   const files = await readdir(CONTENT_DIR)
   return files
