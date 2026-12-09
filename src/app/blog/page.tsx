@@ -1,13 +1,9 @@
 // app/blog/page.tsx
 
-import { readFile, readdir } from 'fs/promises'
-import path from 'path'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import matter from 'gray-matter'
 import { getAuthor } from '@/lib/authors'
-
-const CONTENT_DIR = path.join(process.cwd(), 'content/blog')
+import postsData from '@/generated/blog-posts.json'
 
 export const metadata: Metadata = {
   title: 'Tax Insights  — simpletaxcalculator.app',
@@ -25,31 +21,16 @@ interface PostSummary {
   tags?: string[]
 }
 
-async function getAllPosts(): Promise<PostSummary[]> {
-  let files: string[] = []
-  try {
-    files = await readdir(CONTENT_DIR)
-  } catch {
-    return []
-  }
-
-  const posts = await Promise.all(
-    files
-      .filter((f) => f.endsWith('.mdx'))
-      .map(async (file) => {
-        const raw = await readFile(path.join(CONTENT_DIR, file), 'utf-8')
-        const { data } = matter(raw)
-        return {
-          slug: file.replace(/\.mdx$/, ''),
-          title: data.title,
-          description: data.description,
-          authorSlug: data.author,
-          publishedAt: data.publishedAt,
-          readingTimeMinutes: data.readingTimeMinutes,
-          tags: data.tags,
-        }
-      })
-  )
+function getAllPosts(): PostSummary[] {
+  const posts = (postsData as PostSummary[]).map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    description: post.description,
+    authorSlug: post.authorSlug,
+    publishedAt: post.publishedAt,
+    readingTimeMinutes: post.readingTimeMinutes,
+    tags: post.tags,
+  }))
 
   // Most recent first
   return posts.sort(
@@ -58,7 +39,7 @@ async function getAllPosts(): Promise<PostSummary[]> {
 }
 
 export default async function BlogIndexPage() {
-  const posts = await getAllPosts()
+  const posts = getAllPosts()
 
   return (
     <div className="min-h-screen bg-bg">

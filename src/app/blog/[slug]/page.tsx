@@ -1,13 +1,9 @@
 // app/blog/[slug]/page.tsx
 
-import { readFile, readdir } from 'fs/promises'
-import path from 'path'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import rehypeSlug from 'rehype-slug'
 import remarkGfm from 'remark-gfm'
-
-import matter from 'gray-matter'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 
 import { TableOfContents } from '@/components/blog/TableOfContents'
@@ -20,8 +16,7 @@ import { HeroStat } from '@/components/blog/HeroStat'
 import { FaqAccordion } from '@/components/blog/FaqAccordion'
 import Link from 'next/link'
 import { getAuthor } from '@/lib/authors'
-
-const CONTENT_DIR = path.join(process.cwd(), 'content/blog')
+import postsData from '@/generated/blog-posts.json'
 
 const components = {
   TableOfContents,
@@ -31,35 +26,44 @@ const components = {
   DataTable,
   KeyFindings,
   HeroStat,
-  FaqAccordion
+  FaqAccordion,
 }
 
 interface PageProps {
   params: Promise<{ slug: string }>
 }
 
-async function getPost(slug: string) {
-  try {
-    const raw = await readFile(path.join(CONTENT_DIR, `${slug}.mdx`), 'utf-8')
-    const { content, data } = matter(raw)
-    return { content, frontmatter: data }
-  } catch {
-    return null
+interface GeneratedPost {
+  slug: string
+  content: string
+  frontmatter: {
+    title?: string
+    description?: string
+    canonicalUrl?: string
+    publishedAt?: string
+    updatedAt?: string
+    ogImage?: string
+    author?: string
+    tags?: string[]
+    readingTimeMinutes?: number
   }
+}
+
+const posts = postsData as GeneratedPost[]
+
+function getPost(slug: string): GeneratedPost | null {
+  return posts.find((p) => p.slug === slug) ?? null
 }
 
 export const dynamicParams = false
 
-export async function generateStaticParams() {
-  const files = await readdir(CONTENT_DIR)
-  return files
-    .filter((f) => f.endsWith('.mdx'))
-    .map((f) => ({ slug: f.replace(/\.mdx$/, '') }))
+export function generateStaticParams() {
+  return posts.map((p) => ({ slug: p.slug }))
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  const post = await getPost(slug)
+  const post = getPost(slug)
   if (!post) return {}
 
   const { frontmatter: fm } = post
@@ -89,23 +93,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params
-  const post = await getPost(slug)
+  const post = getPost(slug)
   if (!post) notFound()
 
   const { content, frontmatter: fm } = post
-
-  // Author lookup — pulls bio/credentials from TEAM.md-backed data so the
-  // byline carries real E-E-A-T weight (FCCA credentials for Talha, data
-  // research scope for Ray) rather than just a plain name string.
   const author = fm.author ? getAuthor(fm.author) : null
 
   return (
     <div className="min-h-screen bg-bg">
       <article className="max-w-2xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-
         {/* Meta header */}
         <header className="mb-10">
-          {fm.tags?.length > 0 && (
+          {fm.tags && fm.tags.length > 0 && (
             <div className="flex flex-wrap gap-2 mb-4">
               {fm.tags.map((tag: string) => (
                 <span
@@ -136,10 +135,9 @@ export default async function BlogPostPage({ params }: PageProps) {
                 className="font-medium text-body hover:text-accent transition-colors"
               >
                 {author.name}
-              </Link>)}
-            {author && fm.publishedAt && (
-              <span className="text-border">·</span>
+              </Link>
             )}
+            {author && fm.publishedAt && <span className="text-border">·</span>}
             {fm.publishedAt && (
               <time dateTime={fm.publishedAt}>
                 {new Date(fm.publishedAt).toLocaleDateString('en-US', {
@@ -162,51 +160,38 @@ export default async function BlogPostPage({ params }: PageProps) {
         <div
           className="
             prose prose-slate max-w-none
-
             prose-headings:font-semibold
             prose-headings:text-primary
             prose-headings:tracking-tight
-
             [&_h2]:text-[1.4rem]
             [&_h2]:mt-12
             [&_h2]:mb-5
-
             [&_h3]:text-[1.1rem]
             [&_h3]:mt-8
             [&_h3]:mb-3
-
             prose-p:text-body
             prose-p:leading-relaxed
             prose-p:text-[0.95rem]
-
             prose-a:text-accent
             prose-a:font-medium
             prose-a:no-underline
             hover:prose-a:underline
-
             prose-strong:text-primary
             prose-strong:font-semibold
-
             prose-ul:text-[0.95rem]
             prose-ol:text-[0.95rem]
             prose-li:text-body
             prose-li:leading-relaxed
-
             prose-hr:border-border
             prose-hr:my-10
-
             prose-table:block
             prose-table:overflow-x-auto
             prose-table:text-[0.875rem]
-
             prose-th:text-primary
             prose-th:font-semibold
             prose-th:bg-bg
-
             prose-td:text-body
-
             prose-img:rounded-xl
-
             prose-blockquote:border-l-accent
             prose-blockquote:text-muted
           "
@@ -223,7 +208,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           />
         </div>
 
-        {/* Author bio footer — real credentials shown for E-E-A-T, per TEAM.md */}
+        {/* Author bio footer */}
         {author && (
           <footer className="mt-14 pt-8 border-t border-border">
             <div className="flex gap-4">
@@ -240,7 +225,6 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
           </footer>
         )}
-
       </article>
     </div>
   )

@@ -4,6 +4,7 @@
   "private": true,
   "packageManager": "pnpm@10.28.0",
   "scripts": {
+    "prebuild": "node scripts/generate-blog-manifest.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
