@@ -2,9 +2,7 @@
 
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import rehypeSlug from 'rehype-slug'
-import remarkGfm from 'remark-gfm'
-import { MDXRemote } from 'next-mdx-remote/rsc'
+import Link from 'next/link'
 
 import { TableOfContents } from '@/components/blog/TableOfContents'
 import { ExampleBlock } from '@/components/blog/ExampleBlock'
@@ -14,9 +12,9 @@ import { DataTable } from '@/components/blog/DataTable'
 import { KeyFindings } from '@/components/blog/KeyFindings'
 import { HeroStat } from '@/components/blog/HeroStat'
 import { FaqAccordion } from '@/components/blog/FaqAccordion'
-import Link from 'next/link'
 import { getAuthor } from '@/lib/authors'
 import postsData from '@/generated/blog-posts.json'
+import { POST_COMPONENTS } from '@/generated/post-registry'
 
 const components = {
   TableOfContents,
@@ -35,7 +33,6 @@ interface PageProps {
 
 interface GeneratedPost {
   slug: string
-  content: string
   frontmatter: {
     title?: string
     description?: string
@@ -94,14 +91,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params
   const post = getPost(slug)
-  if (!post) notFound()
+  const PostContent = POST_COMPONENTS[slug as keyof typeof POST_COMPONENTS]
 
-  const { content, frontmatter: fm } = post
+  if (!post || !PostContent) notFound()
+
+  const { frontmatter: fm } = post
+
+  // Author lookup — pulls bio/credentials from TEAM.md-backed data so the
+  // byline carries real E-E-A-T weight (FCCA credentials for Talha, data
+  // research scope for Ray) rather than just a plain name string.
   const author = fm.author ? getAuthor(fm.author) : null
 
   return (
     <div className="min-h-screen bg-bg">
       <article className="max-w-2xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+
         {/* Meta header */}
         <header className="mb-10">
           {fm.tags && fm.tags.length > 0 && (
@@ -137,7 +141,9 @@ export default async function BlogPostPage({ params }: PageProps) {
                 {author.name}
               </Link>
             )}
-            {author && fm.publishedAt && <span className="text-border">·</span>}
+            {author && fm.publishedAt && (
+              <span className="text-border">·</span>
+            )}
             {fm.publishedAt && (
               <time dateTime={fm.publishedAt}>
                 {new Date(fm.publishedAt).toLocaleDateString('en-US', {
@@ -156,59 +162,63 @@ export default async function BlogPostPage({ params }: PageProps) {
           </div>
         </header>
 
-        {/* MDX content */}
+        {/* Pre-compiled MDX content — zero runtime eval */}
         <div
           className="
             prose prose-slate max-w-none
+
             prose-headings:font-semibold
             prose-headings:text-primary
             prose-headings:tracking-tight
+
             [&_h2]:text-[1.4rem]
             [&_h2]:mt-12
             [&_h2]:mb-5
+
             [&_h3]:text-[1.1rem]
             [&_h3]:mt-8
             [&_h3]:mb-3
+
             prose-p:text-body
             prose-p:leading-relaxed
             prose-p:text-[0.95rem]
+
             prose-a:text-accent
             prose-a:font-medium
             prose-a:no-underline
             hover:prose-a:underline
+
             prose-strong:text-primary
             prose-strong:font-semibold
+
             prose-ul:text-[0.95rem]
             prose-ol:text-[0.95rem]
             prose-li:text-body
             prose-li:leading-relaxed
+
             prose-hr:border-border
             prose-hr:my-10
+
             prose-table:block
             prose-table:overflow-x-auto
             prose-table:text-[0.875rem]
+
             prose-th:text-primary
             prose-th:font-semibold
             prose-th:bg-bg
+
             prose-td:text-body
+
             prose-img:rounded-xl
+
             prose-blockquote:border-l-accent
             prose-blockquote:text-muted
           "
         >
-          <MDXRemote
-            source={content}
-            components={components}
-            options={{
-              mdxOptions: {
-                rehypePlugins: [rehypeSlug],
-                remarkPlugins: [remarkGfm],
-              },
-            }}
-          />
+          <PostContent components={components} />
         </div>
 
-        {/* Author bio footer */}
+        {/* Author bio footer — real credentials shown for E-E-A-T, per TEAM.md */}
         {author && (
           <footer className="mt-14 pt-8 border-t border-border">
             <div className="flex gap-4">
@@ -225,6 +235,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
           </footer>
         )}
+
       </article>
     </div>
   )
