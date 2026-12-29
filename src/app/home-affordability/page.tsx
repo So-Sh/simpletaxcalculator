@@ -93,8 +93,11 @@ export default function HomeAffordabilityPillarPage() {
 
                 {/* State grid — no state pre-selected on pillar page, so no income input here yet */}
                 <div className="tool-card">
-                    <p className="text-sm text-muted mb-4">
+                    <p className="text-sm text-muted mb-2">
                         Select your state below to estimate home affordability by county.
+                    </p>
+                    <p className="text-xs text-muted mb-4">
+                        Live states: {states.map((state) => state.name).join(', ')}.
                     </p>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                         {states.map((state) => (
