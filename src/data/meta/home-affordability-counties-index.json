@@ -14,6 +14,13 @@
     "stateSlug": "texas"
   },
   {
+    "fips": "04013",
+    "sizeRank": 3,
+    "slug": "maricopa-county",
+    "name": "Maricopa County",
+    "stateSlug": "arizona"
+  },
+  {
     "fips": "06073",
     "sizeRank": 4,
     "slug": "san-diego-county",
@@ -26,6 +33,13 @@
     "slug": "orange-county",
     "name": "Orange County",
     "stateSlug": "california"
+  },
+  {
+    "fips": "36047",
+    "sizeRank": 6,
+    "slug": "kings-county",
+    "name": "Kings County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "12086",
@@ -47,6 +61,13 @@
     "slug": "riverside-county",
     "name": "Riverside County",
     "stateSlug": "california"
+  },
+  {
+    "fips": "36081",
+    "sizeRank": 10,
+    "slug": "queens-county",
+    "name": "Queens County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "06071",
@@ -91,6 +112,13 @@
     "stateSlug": "california"
   },
   {
+    "fips": "36061",
+    "sizeRank": 20,
+    "slug": "new-york-county",
+    "name": "New York County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "06067",
     "sizeRank": 23,
     "slug": "sacramento-county",
@@ -98,11 +126,25 @@
     "stateSlug": "california"
   },
   {
+    "fips": "36103",
+    "sizeRank": 24,
+    "slug": "suffolk-county",
+    "name": "Suffolk County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "12099",
     "sizeRank": 25,
     "slug": "palm-beach-county",
     "name": "Palm Beach County",
     "stateSlug": "florida"
+  },
+  {
+    "fips": "36005",
+    "sizeRank": 26,
+    "slug": "bronx-county",
+    "name": "Bronx County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "12057",
@@ -117,6 +159,13 @@
     "slug": "orange-county",
     "name": "Orange County",
     "stateSlug": "florida"
+  },
+  {
+    "fips": "36059",
+    "sizeRank": 29,
+    "slug": "nassau-county",
+    "name": "Nassau County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "48453",
@@ -140,11 +189,25 @@
     "stateSlug": "texas"
   },
   {
+    "fips": "04019",
+    "sizeRank": 44,
+    "slug": "pima-county",
+    "name": "Pima County",
+    "stateSlug": "arizona"
+  },
+  {
     "fips": "06019",
     "sizeRank": 46,
     "slug": "fresno-county",
     "name": "Fresno County",
     "stateSlug": "california"
+  },
+  {
+    "fips": "36119",
+    "sizeRank": 48,
+    "slug": "westchester-county",
+    "name": "Westchester County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "12031",
@@ -166,6 +229,13 @@
     "slug": "bergen-county",
     "name": "Bergen County",
     "stateSlug": "new-jersey"
+  },
+  {
+    "fips": "36029",
+    "sizeRank": 55,
+    "slug": "erie-county",
+    "name": "Erie County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "06029",
@@ -243,6 +313,13 @@
     "slug": "san-mateo-county",
     "name": "San Mateo County",
     "stateSlug": "california"
+  },
+  {
+    "fips": "36055",
+    "sizeRank": 87,
+    "slug": "monroe-county",
+    "name": "Monroe County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "12071",
@@ -350,11 +427,25 @@
     "stateSlug": "new-jersey"
   },
   {
+    "fips": "36085",
+    "sizeRank": 143,
+    "slug": "richmond-county",
+    "name": "Richmond County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "06097",
     "sizeRank": 144,
     "slug": "sonoma-county",
     "name": "Sonoma County",
     "stateSlug": "california"
+  },
+  {
+    "fips": "36067",
+    "sizeRank": 150,
+    "slug": "onondaga-county",
+    "name": "Onondaga County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "06107",
@@ -406,6 +497,13 @@
     "stateSlug": "florida"
   },
   {
+    "fips": "04021",
+    "sizeRank": 166,
+    "slug": "pinal-county",
+    "name": "Pinal County",
+    "stateSlug": "arizona"
+  },
+  {
     "fips": "48061",
     "sizeRank": 168,
     "slug": "cameron-county",
@@ -418,6 +516,13 @@
     "slug": "placer-county",
     "name": "Placer County",
     "stateSlug": "california"
+  },
+  {
+    "fips": "36071",
+    "sizeRank": 178,
+    "slug": "orange-county",
+    "name": "Orange County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "12081",
@@ -497,6 +602,13 @@
     "stateSlug": "new-jersey"
   },
   {
+    "fips": "36087",
+    "sizeRank": 211,
+    "slug": "rockland-county",
+    "name": "Rockland County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "12111",
     "sizeRank": 217,
     "slug": "saint-lucie-county",
@@ -511,6 +623,13 @@
     "stateSlug": "florida"
   },
   {
+    "fips": "36001",
+    "sizeRank": 225,
+    "slug": "albany-county",
+    "name": "Albany County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "48303",
     "sizeRank": 230,
     "slug": "lubbock-county",
@@ -523,6 +642,13 @@
     "slug": "gloucester-county",
     "name": "Gloucester County",
     "stateSlug": "new-jersey"
+  },
+  {
+    "fips": "36027",
+    "sizeRank": 235,
+    "slug": "dutchess-county",
+    "name": "Dutchess County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "12073",
@@ -602,11 +728,32 @@
     "stateSlug": "texas"
   },
   {
+    "fips": "36091",
+    "sizeRank": 288,
+    "slug": "saratoga-county",
+    "name": "Saratoga County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "48209",
     "sizeRank": 289,
     "slug": "hays-county",
     "name": "Hays County",
     "stateSlug": "texas"
+  },
+  {
+    "fips": "04025",
+    "sizeRank": 291,
+    "slug": "yavapai-county",
+    "name": "Yavapai County",
+    "stateSlug": "arizona"
+  },
+  {
+    "fips": "36065",
+    "sizeRank": 293,
+    "slug": "oneida-county",
+    "name": "Oneida County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "48423",
@@ -644,11 +791,39 @@
     "stateSlug": "florida"
   },
   {
+    "fips": "36063",
+    "sizeRank": 319,
+    "slug": "niagara-county",
+    "name": "Niagara County",
+    "stateSlug": "new-york"
+  },
+  {
+    "fips": "04015",
+    "sizeRank": 321,
+    "slug": "mohave-county",
+    "name": "Mohave County",
+    "stateSlug": "arizona"
+  },
+  {
     "fips": "12091",
     "sizeRank": 325,
     "slug": "okaloosa-county",
     "name": "Okaloosa County",
     "stateSlug": "florida"
+  },
+  {
+    "fips": "04027",
+    "sizeRank": 334,
+    "slug": "yuma-county",
+    "name": "Yuma County",
+    "stateSlug": "arizona"
+  },
+  {
+    "fips": "36007",
+    "sizeRank": 341,
+    "slug": "broome-county",
+    "name": "Broome County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "12053",
@@ -693,6 +868,13 @@
     "stateSlug": "california"
   },
   {
+    "fips": "36111",
+    "sizeRank": 369,
+    "slug": "ulster-county",
+    "name": "Ulster County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "12005",
     "sizeRank": 371,
     "slug": "bay-county",
@@ -735,6 +917,13 @@
     "stateSlug": "texas"
   },
   {
+    "fips": "36083",
+    "sizeRank": 414,
+    "slug": "rensselaer-county",
+    "name": "Rensselaer County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "12061",
     "sizeRank": 423,
     "slug": "indian-river-county",
@@ -747,6 +936,13 @@
     "slug": "martin-county",
     "name": "Martin County",
     "stateSlug": "florida"
+  },
+  {
+    "fips": "36093",
+    "sizeRank": 428,
+    "slug": "schenectady-county",
+    "name": "Schenectady County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "06039",
@@ -789,6 +985,13 @@
     "slug": "sussex-county",
     "name": "Sussex County",
     "stateSlug": "new-jersey"
+  },
+  {
+    "fips": "04005",
+    "sizeRank": 456,
+    "slug": "coconino-county",
+    "name": "Coconino County",
+    "stateSlug": "arizona"
   },
   {
     "fips": "48367",
@@ -854,11 +1057,25 @@
     "stateSlug": "new-jersey"
   },
   {
+    "fips": "36013",
+    "sizeRank": 507,
+    "slug": "chautauqua-county",
+    "name": "Chautauqua County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "12119",
     "sizeRank": 510,
     "slug": "sumter-county",
     "name": "Sumter County",
     "stateSlug": "florida"
+  },
+  {
+    "fips": "04003",
+    "sizeRank": 513,
+    "slug": "cochise-county",
+    "name": "Cochise County",
+    "stateSlug": "arizona"
   },
   {
     "fips": "48183",
@@ -882,6 +1099,20 @@
     "stateSlug": "texas"
   },
   {
+    "fips": "36075",
+    "sizeRank": 534,
+    "slug": "oswego-county",
+    "name": "Oswego County",
+    "stateSlug": "new-york"
+  },
+  {
+    "fips": "36045",
+    "sizeRank": 537,
+    "slug": "jefferson-county",
+    "name": "Jefferson County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "12035",
     "sizeRank": 547,
     "slug": "flagler-county",
@@ -889,11 +1120,39 @@
     "stateSlug": "florida"
   },
   {
+    "fips": "36069",
+    "sizeRank": 551,
+    "slug": "ontario-county",
+    "name": "Ontario County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "34041",
     "sizeRank": 562,
     "slug": "warren-county",
     "name": "Warren County",
     "stateSlug": "new-jersey"
+  },
+  {
+    "fips": "36089",
+    "sizeRank": 565,
+    "slug": "saint-lawrence-county",
+    "name": "Saint Lawrence County",
+    "stateSlug": "new-york"
+  },
+  {
+    "fips": "04017",
+    "sizeRank": 575,
+    "slug": "navajo-county",
+    "name": "Navajo County",
+    "stateSlug": "arizona"
+  },
+  {
+    "fips": "36109",
+    "sizeRank": 581,
+    "slug": "tompkins-county",
+    "name": "Tompkins County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "48397",
@@ -931,6 +1190,13 @@
     "stateSlug": "texas"
   },
   {
+    "fips": "36079",
+    "sizeRank": 620,
+    "slug": "putnam-county",
+    "name": "Putnam County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "34009",
     "sizeRank": 631,
     "slug": "cape-may-county",
@@ -945,6 +1211,13 @@
     "stateSlug": "texas"
   },
   {
+    "fips": "36101",
+    "sizeRank": 642,
+    "slug": "steuben-county",
+    "name": "Steuben County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "48037",
     "sizeRank": 648,
     "slug": "bowie-county",
@@ -957,6 +1230,13 @@
     "slug": "mendocino-county",
     "name": "Mendocino County",
     "stateSlug": "california"
+  },
+  {
+    "fips": "36117",
+    "sizeRank": 655,
+    "slug": "wayne-county",
+    "name": "Wayne County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "48469",
@@ -994,6 +1274,13 @@
     "stateSlug": "texas"
   },
   {
+    "fips": "36015",
+    "sizeRank": 689,
+    "slug": "chemung-county",
+    "name": "Chemung County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "12087",
     "sizeRank": 698,
     "slug": "monroe-county",
@@ -1020,6 +1307,34 @@
     "slug": "yuba-county",
     "name": "Yuba County",
     "stateSlug": "california"
+  },
+  {
+    "fips": "36019",
+    "sizeRank": 715,
+    "slug": "clinton-county",
+    "name": "Clinton County",
+    "stateSlug": "new-york"
+  },
+  {
+    "fips": "36105",
+    "sizeRank": 727,
+    "slug": "sullivan-county",
+    "name": "Sullivan County",
+    "stateSlug": "new-york"
+  },
+  {
+    "fips": "36009",
+    "sizeRank": 732,
+    "slug": "cattaraugus-county",
+    "name": "Cattaraugus County",
+    "stateSlug": "new-york"
+  },
+  {
+    "fips": "36011",
+    "sizeRank": 738,
+    "slug": "cayuga-county",
+    "name": "Cayuga County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "48471",
@@ -1064,6 +1379,13 @@
     "stateSlug": "texas"
   },
   {
+    "fips": "36053",
+    "sizeRank": 790,
+    "slug": "madison-county",
+    "name": "Madison County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "48497",
     "sizeRank": 794,
     "slug": "wise-county",
@@ -1076,6 +1398,20 @@
     "slug": "lake-county",
     "name": "Lake County",
     "stateSlug": "california"
+  },
+  {
+    "fips": "04001",
+    "sizeRank": 817,
+    "slug": "apache-county",
+    "name": "Apache County",
+    "stateSlug": "arizona"
+  },
+  {
+    "fips": "36113",
+    "sizeRank": 827,
+    "slug": "warren-county",
+    "name": "Warren County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "48427",
@@ -1113,6 +1449,34 @@
     "stateSlug": "california"
   },
   {
+    "fips": "36051",
+    "sizeRank": 861,
+    "slug": "livingston-county",
+    "name": "Livingston County",
+    "stateSlug": "new-york"
+  },
+  {
+    "fips": "36021",
+    "sizeRank": 869,
+    "slug": "columbia-county",
+    "name": "Columbia County",
+    "stateSlug": "new-york"
+  },
+  {
+    "fips": "36115",
+    "sizeRank": 870,
+    "slug": "washington-county",
+    "name": "Washington County",
+    "stateSlug": "new-york"
+  },
+  {
+    "fips": "36043",
+    "sizeRank": 878,
+    "slug": "herkimer-county",
+    "name": "Herkimer County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "48221",
     "sizeRank": 881,
     "slug": "hood-county",
@@ -1120,11 +1484,25 @@
     "stateSlug": "texas"
   },
   {
+    "fips": "36077",
+    "sizeRank": 890,
+    "slug": "otsego-county",
+    "name": "Otsego County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "48467",
     "sizeRank": 895,
     "slug": "van-zandt-county",
     "name": "Van Zandt County",
     "stateSlug": "texas"
+  },
+  {
+    "fips": "36037",
+    "sizeRank": 902,
+    "slug": "genesee-county",
+    "name": "Genesee County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "48001",
@@ -1160,6 +1538,20 @@
     "slug": "tuolumne-county",
     "name": "Tuolumne County",
     "stateSlug": "california"
+  },
+  {
+    "fips": "36035",
+    "sizeRank": 954,
+    "slug": "fulton-county",
+    "name": "Fulton County",
+    "stateSlug": "new-york"
+  },
+  {
+    "fips": "04007",
+    "sizeRank": 959,
+    "slug": "gila-county",
+    "name": "Gila County",
+    "stateSlug": "arizona"
   },
   {
     "fips": "48401",
@@ -1204,6 +1596,13 @@
     "stateSlug": "texas"
   },
   {
+    "fips": "36057",
+    "sizeRank": 1012,
+    "slug": "montgomery-county",
+    "name": "Montgomery County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "48493",
     "sizeRank": 1015,
     "slug": "wilson-county",
@@ -1225,6 +1624,13 @@
     "stateSlug": "texas"
   },
   {
+    "fips": "36107",
+    "sizeRank": 1026,
+    "slug": "tioga-county",
+    "name": "Tioga County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "48053",
     "sizeRank": 1028,
     "slug": "burnet-county",
@@ -1239,11 +1645,53 @@
     "stateSlug": "florida"
   },
   {
+    "fips": "36039",
+    "sizeRank": 1036,
+    "slug": "greene-county",
+    "name": "Greene County",
+    "stateSlug": "new-york"
+  },
+  {
+    "fips": "36033",
+    "sizeRank": 1037,
+    "slug": "franklin-county",
+    "name": "Franklin County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "48465",
     "sizeRank": 1038,
     "slug": "val-verde-county",
     "name": "Val Verde County",
     "stateSlug": "texas"
+  },
+  {
+    "fips": "04023",
+    "sizeRank": 1045,
+    "slug": "santa-cruz-county",
+    "name": "Santa Cruz County",
+    "stateSlug": "arizona"
+  },
+  {
+    "fips": "36017",
+    "sizeRank": 1046,
+    "slug": "chenango-county",
+    "name": "Chenango County",
+    "stateSlug": "new-york"
+  },
+  {
+    "fips": "36023",
+    "sizeRank": 1050,
+    "slug": "cortland-county",
+    "name": "Cortland County",
+    "stateSlug": "new-york"
+  },
+  {
+    "fips": "36003",
+    "sizeRank": 1053,
+    "slug": "allegany-county",
+    "name": "Allegany County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "06009",
@@ -1265,6 +1713,13 @@
     "slug": "chambers-county",
     "name": "Chambers County",
     "stateSlug": "texas"
+  },
+  {
+    "fips": "36025",
+    "sizeRank": 1097,
+    "slug": "delaware-county",
+    "name": "Delaware County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "48499",
@@ -1337,6 +1792,20 @@
     "stateSlug": "texas"
   },
   {
+    "fips": "36121",
+    "sizeRank": 1187,
+    "slug": "wyoming-county",
+    "name": "Wyoming County",
+    "stateSlug": "new-york"
+  },
+  {
+    "fips": "36073",
+    "sizeRank": 1191,
+    "slug": "orleans-county",
+    "name": "Orleans County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "06005",
     "sizeRank": 1200,
     "slug": "amador-county",
@@ -1365,11 +1834,25 @@
     "stateSlug": "texas"
   },
   {
+    "fips": "04009",
+    "sizeRank": 1244,
+    "slug": "graham-county",
+    "name": "Graham County",
+    "stateSlug": "arizona"
+  },
+  {
     "fips": "48049",
     "sizeRank": 1247,
     "slug": "brown-county",
     "name": "Brown County",
     "stateSlug": "texas"
+  },
+  {
+    "fips": "36031",
+    "sizeRank": 1261,
+    "slug": "essex-county",
+    "name": "Essex County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "48223",
@@ -1419,6 +1902,13 @@
     "slug": "de-soto-county",
     "name": "De Soto County",
     "stateSlug": "florida"
+  },
+  {
+    "fips": "36099",
+    "sizeRank": 1369,
+    "slug": "seneca-county",
+    "name": "Seneca County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "48241",
@@ -1475,6 +1965,13 @@
     "slug": "austin-county",
     "name": "Austin County",
     "stateSlug": "texas"
+  },
+  {
+    "fips": "36095",
+    "sizeRank": 1472,
+    "slug": "schoharie-county",
+    "name": "Schoharie County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "48185",
@@ -1540,6 +2037,13 @@
     "stateSlug": "texas"
   },
   {
+    "fips": "36049",
+    "sizeRank": 1582,
+    "slug": "lewis-county",
+    "name": "Lewis County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "12049",
     "sizeRank": 1624,
     "slug": "hardee-county",
@@ -1566,6 +2070,13 @@
     "slug": "milam-county",
     "name": "Milam County",
     "stateSlug": "texas"
+  },
+  {
+    "fips": "36123",
+    "sizeRank": 1663,
+    "slug": "yates-county",
+    "name": "Yates County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "48149",
@@ -1806,6 +2317,13 @@
     "stateSlug": "florida"
   },
   {
+    "fips": "36097",
+    "sizeRank": 1982,
+    "slug": "schuyler-county",
+    "name": "Schuyler County",
+    "stateSlug": "new-york"
+  },
+  {
     "fips": "48503",
     "sizeRank": 1989,
     "slug": "young-county",
@@ -1860,6 +2378,13 @@
     "slug": "scurry-county",
     "name": "Scurry County",
     "stateSlug": "texas"
+  },
+  {
+    "fips": "04012",
+    "sizeRank": 2045,
+    "slug": "la-paz-county",
+    "name": "La Paz County",
+    "stateSlug": "arizona"
   },
   {
     "fips": "48395",
@@ -2163,6 +2688,13 @@
     "stateSlug": "texas"
   },
   {
+    "fips": "04011",
+    "sizeRank": 2525,
+    "slug": "greenlee-county",
+    "name": "Greenlee County",
+    "stateSlug": "arizona"
+  },
+  {
     "fips": "48043",
     "sizeRank": 2530,
     "slug": "brewster-county",
@@ -2427,6 +2959,13 @@
     "slug": "wheeler-county",
     "name": "Wheeler County",
     "stateSlug": "texas"
+  },
+  {
+    "fips": "36041",
+    "sizeRank": 2896,
+    "slug": "hamilton-county",
+    "name": "Hamilton County",
+    "stateSlug": "new-york"
   },
   {
     "fips": "48247",

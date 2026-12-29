@@ -34,7 +34,7 @@ simpletaxcalculator.app is a US-focused tax calculator suite monetised through d
 | Capital Gains Tax | Live | `/capital-gains` + 51 jurisdiction pages | All-states JSON. Includes federal long/short-term rules, NIIT, 2026 standard deduction. lastUpdated August 2026. |
 | Property Tax Estimator | Live | `/property-tax` + 51 jurisdiction pages | Branded **Estimator** (median effective rate, not statutory mill rate). 2024 ACS 1-year estimates via Tax Foundation. No standalone county URLs yet. |
 | Inheritance Tax | Live | `/inheritance-tax` + 5 state pages (PA, NJ, KY, NE, MD) | Deliberately does **not** generate ~44 no-tax state pages; pillar covers no-tax states and cross-state exposure. Includes federal estate tax layer. |
-| Home Affordability Estimator | Live | `/home-affordability` + 4 state pages (CA, FL, NJ, TX) + 389 county pages | County rollout batch: TX 243, FL 67, CA 58, NJ 21. Zillow ZHVI (`dataAsOf` 2026-09-30) + county property tax rate + Freddie Mac PMMS assumption. |
+| Home Affordability Estimator | Live | `/home-affordability` + 6 state pages (CA, FL, NJ, TX, NY, AZ) + 466 county pages | County rollout batch: TX 243, FL 67, NY 62, CA 58, NJ 21, AZ 15. Zillow ZHVI (`dataAsOf` 2026-09-30) + county property tax rate + Freddie Mac PMMS assumption. |
 | Self-Employment Tax | Not built | `/self-employment-tax` + 51 state placeholders | Placeholder "Coming soon" pages are `noindex, follow` and excluded from sitemap/RelatedTools until real tool ships. |
 
 Also live:
