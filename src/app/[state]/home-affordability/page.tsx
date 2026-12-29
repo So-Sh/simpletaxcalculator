@@ -11,11 +11,16 @@ import FaqAccordion from '@/components/tax/FaqAccordion'
 import RelatedTools from '@/components/tax/RelatedTools'
 import {
     getAllHomeAffordabilityStates,
+    getCountyAffordabilityData,
     getHomeAffordabilityMeta,
     getMortgageAssumptions,
     getPublishedCountiesForState,
     getStateMeta,
 } from '@/lib/home-affordability'
+import {
+    requiredIncomeForPrice,
+    type AffordabilityAssumptions,
+} from '@/lib/home-affordability-math'
 import { webApplicationSchema, faqSchema } from '@/lib/schema'
 import { breadcrumbSchema } from '@/lib/breadcrumb-schema'
 import { article } from '@/lib/text-utils'
@@ -37,13 +42,28 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
     const stateMeta = getStateMeta(state)
     if (!stateMeta) return {}
 
-    const isCalifornia = state === 'california'
-    const title = isCalifornia
-        ? 'California Home Affordability Estimator 2026 — How Much House Can I Afford?'
-        : `${stateMeta.name} Home Affordability Estimator 2026 — By County`
-    const description = isCalifornia
-        ? 'How much house can you afford in California? Estimate by county using your income, county property tax rates, and Zillow’s typical home value. Includes Los Angeles and San Diego.'
-        : `Estimate how much home you could afford in ${stateMeta.name}, by county, based on your income. Compare against Zillow's typical home value for each county.`
+    const stateOverrides: Record<string, { title: string; description: string }> = {
+        california: {
+            title: 'California Home Affordability Estimator 2026 — How Much House Can I Afford?',
+            description:
+                'How much house can you afford in California? Estimate by county using your income, county property tax rates, and Zillow’s typical home value. Includes Los Angeles and San Diego.',
+        },
+        'new-york': {
+            title: 'New York Home Affordability Estimator 2026 — How Much House Can I Afford?',
+            description:
+                'How much house can you afford in New York? Estimate by county using your income, county property tax rates, and Zillow’s typical home value. Includes Nassau, Suffolk, and NYC counties.',
+        },
+        arizona: {
+            title: 'Arizona Home Affordability Estimator 2026 — How Much House Can I Afford?',
+            description:
+                'How much house can you afford in Arizona? Estimate by county using your income, county property tax rates, and Zillow’s typical home value. Includes Maricopa and Pima counties.',
+        },
+    }
+    const override = stateOverrides[state]
+    const title = override?.title ?? `${stateMeta.name} Home Affordability Estimator 2026 — By County`
+    const description =
+        override?.description ??
+        `Estimate how much home you could afford in ${stateMeta.name}, by county, based on your income. Compare against Zillow's typical home value for each county.`
 
     return {
         title,
@@ -87,6 +107,28 @@ function formatMoney(n: number) {
     return '$' + Math.round(n).toLocaleString()
 }
 
+function requiredIncomeForCounty(
+    stateSlug: string,
+    countySlug: string,
+    price: number,
+    assumptions: ReturnType<typeof getMortgageAssumptions>,
+    downPaymentPct = 0.2
+) {
+    const county = getCountyAffordabilityData(stateSlug, countySlug)
+    if (!county || county.propertyTaxRatePct === null) return null
+    const mathAssumptions: AffordabilityAssumptions = {
+        mortgageRate: assumptions.rate,
+        propertyTaxRate: county.propertyTaxRatePct,
+        insuranceAssumptionPct: assumptions.insuranceAssumptionPct,
+        pmiAssumptionPct: assumptions.pmiAssumptionPct,
+        dtiRatio: assumptions.dtiRatio,
+    }
+    return {
+        county,
+        requiredIncome: requiredIncomeForPrice(price, downPaymentPct, mathAssumptions).requiredAnnualIncome,
+    }
+}
+
 function formatSignedPercent(n: number) {
     return (n >= 0 ? '+' : '') + (n * 100).toFixed(1) + '%'
 }
@@ -101,10 +143,57 @@ export default async function StateHomeAffordabilityPage({ params }: { params: P
     const counties = getPublishedCountiesForState(state)
     const dtiRatioPct = `${(assumptions.dtiRatio * 100).toFixed(0)}%`
     const faqs = buildFaqs(stateMeta.name, dtiRatioPct, state)
-    const isCalifornia = state === 'california'
-    const californiaHighlights = isCalifornia
-        ? counties.filter((c) => c.slug === 'los-angeles-county' || c.slug === 'san-diego-county')
+
+    const answerConfigs: Record<string, { intro: string; countySlugs: string[] }> = {
+        california: {
+            intro:
+                'There is no single California answer: home values and county property tax rates vary widely across the state. Use the estimator below to turn your household income into an estimated affordable home price for your county, then compare it with Zillow’s typical home value for that county.',
+            countySlugs: ['los-angeles-county', 'san-diego-county'],
+        },
+        'new-york': {
+            intro:
+                'There is no single New York answer: home values and property tax rates vary sharply between New York City, Long Island, and upstate counties. Use the estimator below to turn your household income into an estimated affordable home price for your county, then compare it with Zillow’s typical home value. Start with Nassau County or Suffolk County on Long Island, or choose another county below.',
+            countySlugs: ['nassau-county', 'suffolk-county', 'westchester-county', 'queens-county', 'kings-county'],
+        },
+        arizona: {
+            intro:
+                'There is no single Arizona answer: affordability varies by county, with Maricopa (Phoenix) and Pima (Tucson) the largest markets and smaller counties offering different home values and property tax rates. Use the estimator below to turn your household income into an estimated affordable home price for your county, then compare it with Zillow’s typical home value. Start with Maricopa County or Pima County, or choose another county below.',
+            countySlugs: ['maricopa-county', 'pima-county', 'pinal-county', 'yavapai-county'],
+        },
+    }
+    const answerConfig = answerConfigs[state]
+    const highlightCounties = answerConfig
+        ? counties
+            .filter((c) => answerConfig.countySlugs.includes(c.slug))
+            .sort((a, b) => answerConfig.countySlugs.indexOf(a.slug) - answerConfig.countySlugs.indexOf(b.slug))
         : []
+
+    // State-specific FAQs where GSC shows query demand.
+    if (state === 'new-york') {
+        const nassau = requiredIncomeForCounty('new-york', 'nassau-county', 1_100_000, assumptions)
+        if (nassau && nassau.county.propertyTaxRatePct !== null) {
+            faqs.push({
+                question: 'How much income do I need to afford a $1.1 million house in Nassau County, NY?',
+                answer: `Using a 20% down payment, a ${(assumptions.rate * 100).toFixed(2)}% mortgage-rate assumption, Nassau County’s ${(nassau.county.propertyTaxRatePct * 100).toFixed(2)}% effective property tax rate, and a ${dtiRatioPct} housing-cost ratio, a $1.1 million home would require roughly ${formatMoney(nassau.requiredIncome)} in annual household income. Use the Nassau County estimator to adjust the down payment and see the full monthly breakdown; this is a simplified estimate, not a lender approval.`,
+            })
+        }
+    }
+    if (state === 'arizona') {
+        const maricopaData = getCountyAffordabilityData('arizona', 'maricopa-county')
+        if (maricopaData && maricopaData.zhvi.latestValue !== null && maricopaData.propertyTaxRatePct !== null) {
+            const typical = requiredIncomeForPrice(maricopaData.zhvi.latestValue, 0.2, {
+                mortgageRate: assumptions.rate,
+                propertyTaxRate: maricopaData.propertyTaxRatePct,
+                insuranceAssumptionPct: assumptions.insuranceAssumptionPct,
+                pmiAssumptionPct: assumptions.pmiAssumptionPct,
+                dtiRatio: assumptions.dtiRatio,
+            }).requiredAnnualIncome
+            faqs.push({
+                question: 'What income do I need for a typical home in Maricopa County, AZ?',
+                answer: `A typical Maricopa County home is about ${formatMoney(maricopaData.zhvi.latestValue)} (Zillow ZHVI, ${meta.dataAsOf}). At a 20% down payment, a ${(assumptions.rate * 100).toFixed(2)}% mortgage-rate assumption, Maricopa County’s ${(maricopaData.propertyTaxRatePct * 100).toFixed(2)}% effective property tax rate, and a ${dtiRatioPct} housing-cost ratio, a household would need roughly ${formatMoney(typical)} per year. Use the Maricopa County estimator page to run your own income and down payment.`,
+            })
+        }
+    }
 
     const appSchema = webApplicationSchema(`Home Affordability Estimator — ${stateMeta.name}`)
     const faqSchemaData = faqSchema(faqs)
@@ -137,19 +226,16 @@ export default async function StateHomeAffordabilityPage({ params }: { params: P
                     </p>
                 </div>
 
-                {isCalifornia && (
+                {answerConfig && (
                     <div className="tool-card border-accent/20 bg-accent/5">
                         <h2 className="text-base font-semibold text-primary mb-1">
-                            How much house can I afford in California?
+                            How much house can I afford in {stateMeta.name}?
                         </h2>
                         <p className="text-sm text-body leading-relaxed">
-                            There is no single California answer: home values and county property tax
-                            rates vary widely across the state. Use the estimator below to turn your
-                            household income into an estimated affordable home price for your county,
-                            then compare it with Zillow&apos;s typical home value for that county.
+                            {answerConfig.intro}
                         </p>
-                        <div className="mt-3 flex flex-wrap gap-3 text-sm">
-                            {californiaHighlights.map((county) => (
+                        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                            {highlightCounties.map((county) => (
                                 <Link
                                     key={county.fips}
                                     prefetch={false}
@@ -161,10 +247,10 @@ export default async function StateHomeAffordabilityPage({ params }: { params: P
                             ))}
                             <Link
                                 prefetch={false}
-                                href="/california/property-tax"
+                                href={`/${state}/property-tax`}
                                 className="text-accent hover:underline underline-offset-2 font-medium"
                             >
-                                California property tax rates by county →
+                                {stateMeta.name} property tax rates by county →
                             </Link>
                         </div>
                         <p className="text-xs text-muted mt-3">
@@ -286,12 +372,10 @@ export default async function StateHomeAffordabilityPage({ params }: { params: P
                     links={[
                         { label: `${stateMeta.name} Property Tax Estimator`, href: `/${state}/property-tax` },
                         { label: 'Capital Gains Tax Calculator', href: '/capital-gains' },
-                        ...(isCalifornia
-                            ? [
-                                { label: 'Los Angeles County Home Affordability', href: '/california/home-affordability/los-angeles-county' },
-                                { label: 'San Diego County Home Affordability', href: '/california/home-affordability/san-diego-county' },
-                            ]
-                            : []),
+                        ...highlightCounties.slice(0, 2).map((county) => ({
+                            label: `${county.name} Home Affordability`,
+                            href: `/${state}/home-affordability/${county.slug}`,
+                        })),
                     ]}
                 />
 
