@@ -13,20 +13,22 @@ import {
 import { webApplicationSchema, faqSchema } from '@/lib/schema'
 
 export const metadata: Metadata = {
-    title: 'Capital Gains Tax Calculator 2026 — Federal + All 50 States',
+    title: 'Capital Gains Tax Calculator 2026 — Federal & State Rates',
     description:
-        'Calculate federal and state capital gains tax for 2026. Covers long-term and short-term rates, NIIT, all 50 states. Updated for IRS Rev. Proc. 2025-32.',
+        'Calculate capital gains tax for 2026: federal 0%/15%/20% long-term rates, 3.8% NIIT, short-term rates, and state rates for all 50 states. Free estimator with examples.',
     alternates: { canonical: '/capital-gains' },
     openGraph: {
-        title: 'Capital Gains Tax Calculator 2026 — Federal + All 50 States',
+        title: 'Capital Gains Tax Calculator 2026 — Federal & State Rates',
         description:
             'Free capital gains tax calculator. 2026 federal brackets, NIIT, and state rates for all 50 states.',
     },
 }
 
 const RELATED_TOOLS = [
-    { label: 'Sales Tax Calculator', href: '/sales-tax' },
+    { label: 'How Capital Gains Tax Is Calculated (Guide)', href: '/blog/how-capital-gains-tax-is-calculated' },
     { label: 'Property Tax Estimator', href: '/property-tax' },
+    { label: 'Sales Tax Calculator', href: '/sales-tax' },
+    { label: 'Home Affordability Estimator', href: '/home-affordability' },
 ]
 
 function formatPercent(n: number) {
@@ -55,7 +57,6 @@ export default function CapitalGainsPillarPage() {
     const { federal } = meta
 
     const appSchema = webApplicationSchema('Capital Gains Tax Calculator 2026')
-    const faqSchemaData = faqSchema(meta.faqs)
 
     // Sort states: no_tax first, then by rate ascending
     const sortedStates = [...states].sort((a, b) => {
@@ -67,6 +68,26 @@ export default function CapitalGainsPillarPage() {
     const noTaxStates = states.filter((s) => s.treatment === 'no_tax')
     const taxedStates = states.filter((s) => s.treatment !== 'no_tax')
         .sort((a, b) => b.topRate - a.topRate)
+
+    const highestState = [...states].sort(
+        (a, b) => (b.topRateWithSurcharge ?? b.topRate) - (a.topRateWithSurcharge ?? a.topRate)
+    )[0]
+    const highestRate = highestState.topRateWithSurcharge ?? highestState.topRate
+
+    const pageFaqs = [
+        ...meta.faqs,
+        {
+            question: 'How do I calculate capital gains tax?',
+            answer:
+                'Subtract your adjusted cost basis from the sale proceeds to get your capital gain. If you held the asset for more than 12 months, apply the federal long-term rate (0%, 15%, or 20%) based on your taxable income and filing status; if held 12 months or less, apply your ordinary income tax rate. Then add any state capital gains tax. The calculator above does this for your numbers and state.',
+        },
+        {
+            question: 'How much capital gains tax do I pay on a $50,000 gain?',
+            answer:
+                'It depends on your holding period, other income, filing status, and state. For example, a $50,000 long-term gain for a single filer whose total taxable income is $100,000 falls in the 15% federal bracket, or about $7,500 in federal tax (before state tax or NIIT). A short-term gain is taxed at ordinary income rates instead — for example, 22% would be $11,000. Use the calculator above for your exact inputs.',
+        },
+    ]
+    const faqSchemaData = faqSchema(pageFaqs)
 
     return (
         <>
@@ -84,6 +105,28 @@ export default function CapitalGainsPillarPage() {
                         Estimate your federal and state capital gains tax for 2026. Enter your purchase
                         price, sale price, holding period, and income to calculate your tax liability.
                         Covers long-term and short-term rates, NIIT, and all 50 state rates.
+                    </p>
+                </div>
+
+                {/* Direct answer — targets "how much / capital gains tax calculator" intent */}
+                <div className="tool-card border-accent/20 bg-accent/5">
+                    <h2 className="text-base font-semibold text-primary mb-1">
+                        How much is capital gains tax in 2026?
+                    </h2>
+                    <p className="text-sm text-body leading-relaxed">
+                        Federal long-term capital gains tax is <strong>0%, 15%, or 20%</strong> depending
+                        on your taxable income and filing status. Short-term gains (assets held 12 months
+                        or less) are taxed at ordinary income rates of 10%–37%. High earners may also owe
+                        the 3.8% Net Investment Income Tax (NIIT). State capital gains taxes range from{' '}
+                        <strong>0%</strong> in {noTaxStates.length} states with no state capital gains tax
+                        to <strong>{formatPercent(highestRate)}</strong> at the top {highestState.name} rate.
+                    </p>
+                    <p className="text-xs text-muted mt-2">
+                        Use the calculator below for federal and state estimates. See our{' '}
+                        <Link href="/blog/how-capital-gains-tax-is-calculated" className="text-accent hover:underline underline-offset-2">
+                            guide to how capital gains tax is calculated
+                        </Link>{' '}
+                        for cost basis and holding-period details. Rates last updated {meta.lastUpdated}.
                     </p>
                 </div>
 
@@ -145,6 +188,52 @@ export default function CapitalGainsPillarPage() {
                         when MAGI exceeds $200,000 (single) or $250,000 (married jointly).
                         Short-term gains on assets held 12 months or less are taxed at ordinary income
                         rates of 10%–37%.
+                    </p>
+                </div>
+
+                {/* Worked examples */}
+                <div className="tool-card">
+                    <h2 className="text-base font-semibold text-primary mb-1">
+                        Capital gains tax examples
+                    </h2>
+                    <p className="text-sm text-muted mb-4">
+                        Simplified federal examples only — they exclude state tax, NIIT, deductions,
+                        credits, and other income effects. Use the calculator above for your situation.
+                    </p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        {[
+                            {
+                                label: '$10,000 long-term gain',
+                                detail: 'Single filer, $40,000 total taxable income',
+                                result: '0% rate → $0 federal tax',
+                            },
+                            {
+                                label: '$50,000 long-term gain',
+                                detail: 'Single filer, $100,000 total taxable income',
+                                result: '15% rate → $7,500 federal tax',
+                            },
+                            {
+                                label: '$10,000 short-term gain',
+                                detail: 'Single filer in the 22% ordinary-income bracket',
+                                result: '22% rate → $2,200 federal tax',
+                            },
+                            {
+                                label: '$100,000 long-term gain',
+                                detail: 'Married filing jointly, $200,000 total taxable income',
+                                result: '15% rate → $15,000 federal tax',
+                            },
+                        ].map((ex) => (
+                            <div key={ex.label} className="rounded-lg border border-border bg-bg px-4 py-3">
+                                <p className="text-sm font-semibold text-primary">{ex.label}</p>
+                                <p className="text-xs text-muted mt-0.5">{ex.detail}</p>
+                                <p className="text-sm font-medium text-accent mt-2">{ex.result}</p>
+                            </div>
+                        ))}
+                    </div>
+                    <p className="text-xs text-muted mt-3">
+                        State capital gains tax is additional. For example, {highestState.name} taxes
+                        gains as ordinary income at up to {formatPercent(highestRate)} including its
+                        top-rate surcharge. See the state table below for all 50 states and D.C.
                     </p>
                 </div>
 
@@ -231,7 +320,7 @@ export default function CapitalGainsPillarPage() {
                 </div>
 
                 {/* FAQ */}
-                <FaqAccordion faqs={meta.faqs} />
+                <FaqAccordion faqs={pageFaqs} />
 
                 {/* Related tools */}
                 <RelatedTools links={RELATED_TOOLS} />

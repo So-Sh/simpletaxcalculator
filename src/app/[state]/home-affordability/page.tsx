@@ -37,8 +37,13 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
     const stateMeta = getStateMeta(state)
     if (!stateMeta) return {}
 
-    const title = `${stateMeta.name} Home Affordability Estimator 2026 — By County`
-    const description = `Estimate how much home you could afford in ${stateMeta.name}, by county, based on your income. Compare against Zillow's typical home value for each county.`
+    const isCalifornia = state === 'california'
+    const title = isCalifornia
+        ? 'California Home Affordability Estimator 2026 — How Much House Can I Afford?'
+        : `${stateMeta.name} Home Affordability Estimator 2026 — By County`
+    const description = isCalifornia
+        ? 'How much house can you afford in California? Estimate by county using your income, county property tax rates, and Zillow’s typical home value. Includes Los Angeles and San Diego.'
+        : `Estimate how much home you could afford in ${stateMeta.name}, by county, based on your income. Compare against Zillow's typical home value for each county.`
 
     return {
         title,
@@ -48,8 +53,8 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
     }
 }
 
-function buildFaqs(stateName: string, dtiRatioPct: string) {
-    return [
+function buildFaqs(stateName: string, dtiRatioPct: string, stateSlug?: string) {
+    const faqs = [
         {
             question: `Is this ${article(stateName)} ${stateName} home affordability calculator or an estimator?`,
             answer:
@@ -66,6 +71,16 @@ function buildFaqs(stateName: string, dtiRatioPct: string) {
                 `We're rolling this out county by county rather than publishing all of them at once, prioritizing counties with the most search demand first. If your county isn't listed yet, check back \u2014 more are added over time.`,
         },
     ]
+
+    if (stateSlug === 'california') {
+        faqs.push({
+            question: 'How much mobile home can I afford in California as a first-time buyer?',
+            answer:
+                `Use the same income-based starting point as the calculator above: it applies a ${dtiRatioPct} housing-cost ratio to your gross annual income, then subtracts estimated property tax, insurance, and PMI (if applicable) to estimate an affordable home price. For a mobile home, remember that financing (often a chattel loan), park space rent, land ownership, and insurance can differ from a site-built home and are not modeled here. Estimate a range, then confirm the full monthly cost with a lender or park before making an offer.`,
+        })
+    }
+
+    return faqs
 }
 
 function formatMoney(n: number) {
@@ -85,7 +100,11 @@ export default async function StateHomeAffordabilityPage({ params }: { params: P
     const assumptions = getMortgageAssumptions()
     const counties = getPublishedCountiesForState(state)
     const dtiRatioPct = `${(assumptions.dtiRatio * 100).toFixed(0)}%`
-    const faqs = buildFaqs(stateMeta.name, dtiRatioPct)
+    const faqs = buildFaqs(stateMeta.name, dtiRatioPct, state)
+    const isCalifornia = state === 'california'
+    const californiaHighlights = isCalifornia
+        ? counties.filter((c) => c.slug === 'los-angeles-county' || c.slug === 'san-diego-county')
+        : []
 
     const appSchema = webApplicationSchema(`Home Affordability Estimator — ${stateMeta.name}`)
     const faqSchemaData = faqSchema(faqs)
@@ -117,6 +136,43 @@ export default async function StateHomeAffordabilityPage({ params }: { params: P
                         against Zillow&apos;s typical home value for the area.
                     </p>
                 </div>
+
+                {isCalifornia && (
+                    <div className="tool-card border-accent/20 bg-accent/5">
+                        <h2 className="text-base font-semibold text-primary mb-1">
+                            How much house can I afford in California?
+                        </h2>
+                        <p className="text-sm text-body leading-relaxed">
+                            There is no single California answer: home values and county property tax
+                            rates vary widely across the state. Use the estimator below to turn your
+                            household income into an estimated affordable home price for your county,
+                            then compare it with Zillow&apos;s typical home value for that county.
+                        </p>
+                        <div className="mt-3 flex flex-wrap gap-3 text-sm">
+                            {californiaHighlights.map((county) => (
+                                <Link
+                                    key={county.fips}
+                                    prefetch={false}
+                                    href={`/${state}/home-affordability/${county.slug}`}
+                                    className="text-accent hover:underline underline-offset-2 font-medium"
+                                >
+                                    {county.name} home affordability →
+                                </Link>
+                            ))}
+                            <Link
+                                prefetch={false}
+                                href="/california/property-tax"
+                                className="text-accent hover:underline underline-offset-2 font-medium"
+                            >
+                                California property tax rates by county →
+                            </Link>
+                        </div>
+                        <p className="text-xs text-muted mt-3">
+                            Based on Zillow ZHVI typical home values ({meta.dataAsOf}) and county
+                            effective property tax rates. This is an estimate, not a lender approval.
+                        </p>
+                    </div>
+                )}
 
                 {/* County grid — no county pre-selected yet */}
                 <div className="tool-card">
@@ -230,6 +286,12 @@ export default async function StateHomeAffordabilityPage({ params }: { params: P
                     links={[
                         { label: `${stateMeta.name} Property Tax Estimator`, href: `/${state}/property-tax` },
                         { label: 'Capital Gains Tax Calculator', href: '/capital-gains' },
+                        ...(isCalifornia
+                            ? [
+                                { label: 'Los Angeles County Home Affordability', href: '/california/home-affordability/los-angeles-county' },
+                                { label: 'San Diego County Home Affordability', href: '/california/home-affordability/san-diego-county' },
+                            ]
+                            : []),
                     ]}
                 />
 
