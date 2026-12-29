@@ -81,7 +81,7 @@ export function TableOfContents({ items: initialItems = [], data }: TableOfConte
                   className={`
                     shrink-0 w-5 h-5 rounded-full flex items-center justify-center
                     text-[10px] font-semibold font-mono
-                    ${isActive ? 'bg-accent text-white' : 'bg-accent/10 text-accent'}
+                    ${isActive ? 'bg-accent text-[var(--accent-contrast)]' : 'bg-accent/10 text-accent'}
                   `}
                 >
                   {i + 1}

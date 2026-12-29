@@ -85,6 +85,20 @@ const PILLARS = [
     ),
   },
 
+  {
+    title: 'Home Affordability Estimator',
+    description: 'Estimate how much house you can afford by county based on your income, local taxes, and home values.',
+    href: '/home-affordability',
+    live: true,
+    tag: 'New',
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-accent">
+        <path d="M3 9.5 10 3l7 6.5V17H3V9.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="M7.5 17v-4.5h5V17" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+
   /*   {
       title: 'Self-Employment Tax Calculator',
       description: 'Estimate self-employment tax and quarterly estimated payment amounts.',
@@ -115,54 +129,93 @@ export default function HomePage() {
       {/* ------------------------------------------------------------------ */}
       {/* Hero                                                                */}
       {/* ------------------------------------------------------------------ */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-10">
-        <div className="max-w-2xl">
-          <h1 className="text-4xl sm:text-5xl font-semibold text-primary leading-tight mb-4">
-            US tax calculators
-            <br />
-            that actually work.
-          </h1>
-          <p className="text-lg text-muted leading-relaxed max-w-xl">
-            State-specific sales tax, property tax, gas tax, and more.
-            All rates sourced directly from official state Department of Revenue
-            websites and updated quarterly.
-          </p>
+      <section className="relative overflow-hidden border-b border-border/60">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 hero-mesh" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid" />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-16 sm:pt-24 sm:pb-20">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1 text-xs font-medium text-accent mb-6">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+              Free US tax calculators · Updated for 2026
+            </div>
+            <h1 className="text-4xl sm:text-6xl font-semibold text-primary leading-[1.08] tracking-tight mb-5">
+              US tax calculators
+              <br />
+              that <span className="text-accent">actually work.</span>
+            </h1>
+            <p className="text-lg text-muted leading-relaxed max-w-xl">
+              State-specific sales tax, property tax, gas tax, capital gains, and home
+              affordability tools. Every rate is sourced from official state sources and
+              checked quarterly — no signup, no fluff.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                href="/sales-tax"
+                prefetch={false}
+                className="btn-accent inline-flex items-center gap-2 text-sm"
+              >
+                Explore calculators
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </Link>
+              <Link
+                href="/gas-tax"
+                prefetch={false}
+                className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface/80 px-5 py-3 text-sm font-medium text-body hover:border-accent/40 hover:text-primary transition-all"
+              >
+                Check gas tax by state
+              </Link>
+            </div>
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-muted">
+              <span className="inline-flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-accent" />Official state sources</span>
+              <span className="inline-flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-accent" />51 jurisdictions covered</span>
+              <span className="inline-flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-accent" />No signup required</span>
+            </div>
+          </div>
         </div>
-
       </section>
 
       {/* ------------------------------------------------------------------ */}
       {/* Pillar grid — all 5 tax types                                       */}
       {/* ------------------------------------------------------------------ */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
-        <p className="section-label mb-5">Tax calculators</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div className="flex items-end justify-between gap-4 mb-6">
+          <div>
+            <p className="section-label mb-1.5">Tax calculators</p>
+            <h2 className="text-2xl sm:text-3xl font-semibold text-primary">Pick a tool and get an answer.</h2>
+          </div>
+          <span className="hidden sm:inline-flex items-center rounded-full border border-border bg-surface/70 px-3 py-1 text-xs text-muted">
+            6 free calculators
+          </span>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {PILLARS.map((tool) => {
             const card = (
-              <div className={`tool-card flex flex-col h-full transition-all duration-200
+              <div className={`tool-card flex flex-col h-full overflow-hidden
                 ${tool.live
-                  ? 'group hover:border-accent/40 hover:shadow-md cursor-pointer'
+                  ? 'group hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-xl cursor-pointer'
                   : 'opacity-60 cursor-default'
                 }`}
               >
-                <div className="flex items-start justify-between mb-3">
-                  <div className="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center">
+                <div className="flex items-start justify-between mb-4">
+                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-accent/20 to-accent/5 ring-1 ring-accent/20 flex items-center justify-center">
                     {tool.icon}
                   </div>
                   {tool.tag && tool.live && (
                     <span className="text-2xs font-semibold tracking-wider text-accent
-                                     bg-accent/10 px-2 py-0.5 rounded-full uppercase">
+                                     bg-accent/10 border border-accent/20 px-2.5 py-1 rounded-full uppercase">
                       {tool.tag}
                     </span>
                   )}
                   {!tool.live && (
                     <span className="text-2xs font-semibold tracking-wider text-muted
-                                     bg-bg border border-border px-2 py-0.5 rounded-full uppercase">
+                                     bg-bg border border-border px-2.5 py-1 rounded-full uppercase">
                       Coming soon
                     </span>
                   )}
                 </div>
-                <h2 className={`text-base font-semibold mb-1 transition-colors
+                <h2 className={`text-base font-semibold mb-1.5 transition-colors
                   ${tool.live ? 'text-primary group-hover:text-accent' : 'text-primary'}`}>
                   {tool.title}
                 </h2>
@@ -170,7 +223,7 @@ export default function HomePage() {
                   {tool.description}
                 </p>
                 {tool.live && (
-                  <div className="mt-4 flex items-center gap-1 text-sm font-medium text-accent">
+                  <div className="mt-5 flex items-center gap-1.5 text-sm font-medium text-accent">
                     Open calculator
                     <svg width="14" height="14" viewBox="0 0 14 14" fill="none"
                       className="group-hover:translate-x-0.5 transition-transform">
@@ -198,13 +251,16 @@ export default function HomePage() {
       {/* ------------------------------------------------------------------ */}
       {/* Featured states                                                     */}
       {/* ------------------------------------------------------------------ */}
-      <section className="bg-surface border-y border-border">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-          <div className="flex items-baseline justify-between gap-4 mb-5">
-            <p className="section-label">Popular state calculators</p>
+      <section className="border-y border-border bg-surface/60">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-14">
+          <div className="flex items-end justify-between gap-4 mb-6">
+            <div>
+              <p className="section-label mb-1.5">Popular state calculators</p>
+              <h2 className="text-2xl sm:text-3xl font-semibold text-primary">Start with your state.</h2>
+            </div>
             <Link href="/sales-tax"
               prefetch={false}
-              className="text-xs text-accent hover:underline underline-offset-2">
+              className="text-xs font-medium text-accent hover:underline underline-offset-2 whitespace-nowrap">
               View all states →
             </Link>
           </div>
@@ -214,10 +270,10 @@ export default function HomePage() {
                 prefetch={false}
                 key={state.slug}
                 href={`/${state.slug}/sales-tax`}
-                className="tool-card flex flex-col items-center text-center gap-2 py-5
-                           hover:border-accent/40 hover:shadow-md transition-all duration-200 group"
+                className="tool-card flex flex-col items-center text-center gap-2.5 py-6
+                           hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-lg transition-all duration-200 group"
               >
-                <span className="w-10 h-8 rounded-md bg-primary flex items-center justify-center
+                <span className="w-11 h-9 rounded-xl bg-brand ring-1 ring-white/10 flex items-center justify-center
                                  text-white text-xs font-bold tracking-wide flex-shrink-0">
                   {state.abbreviation}
                 </span>
@@ -237,9 +293,12 @@ export default function HomePage() {
       {/* ------------------------------------------------------------------ */}
       {/* Trust section                                                       */}
       {/* ------------------------------------------------------------------ */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-        <p className="section-label mb-8 text-center">Why trust our rates</p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+        <div className="text-center mb-8">
+          <p className="section-label mb-1.5">Why trust our rates</p>
+          <h2 className="text-2xl sm:text-3xl font-semibold text-primary">Built for accuracy, not guesswork.</h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
           {[
             {
               title: 'Official sources only',
@@ -254,12 +313,14 @@ export default function HomePage() {
               body: 'This site is maintained by a real person. See our editorial policy for the full rate verification process.',
             },
           ].map((item) => (
-            <div key={item.title} className="flex gap-4">
-              <div className="w-1 rounded-full bg-accent flex-shrink-0 self-stretch" />
-              <div>
-                <h3 className="text-sm font-semibold text-primary mb-1">{item.title}</h3>
-                <p className="text-sm text-muted leading-relaxed">{item.body}</p>
+            <div key={item.title} className="tool-card p-5 sm:p-6">
+              <div className="w-9 h-9 rounded-xl bg-accent/10 ring-1 ring-accent/20 flex items-center justify-center mb-4">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-accent" aria-hidden="true">
+                  <path d="m3 8.5 3 3 7-7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
               </div>
+              <h3 className="text-sm font-semibold text-primary mb-1.5">{item.title}</h3>
+              <p className="text-sm text-muted leading-relaxed">{item.body}</p>
             </div>
           ))}
         </div>
@@ -274,7 +335,7 @@ export default function HomePage() {
       </div>
 
       {/* ── Featured badges ── */}
-      <section aria-labelledby="featured-heading" className="mt-14">
+      <section aria-labelledby="featured-heading" className="pb-14">
         <div className="flex justify-center items-center gap-6 flex-wrap">
           <Link prefetch={false} href="https://wired.business/category/finance" target="_blank" rel="noopener noreferrer">
             <Image src="https://wired.business/badge0-white.svg" alt="Featured on Wired Business" width={200} height={54} />

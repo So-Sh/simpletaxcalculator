@@ -38,7 +38,7 @@ export function DataTable({
   // Safety guard: if nothing loaded, don't crash the page
   if (!columns.length || !rows.length) {
     return (
-      <div className="p-4 border border-dashed border-red-500 rounded text-xs text-red-500 bg-red-50/50">
+      <div className="p-4 border border-dashed border-red-500 rounded text-xs text-red-600 dark:text-red-300 bg-red-50/50 dark:bg-red-500/10">
         Table failed to load. Check JSON syntax.
       </div>
     )

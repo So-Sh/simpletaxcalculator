@@ -44,9 +44,9 @@ function treatmentColor(treatment: string) {
     switch (treatment) {
         case 'no_tax': return 'bg-accent/10 text-accent'
         case 'flat': return 'bg-primary/8 text-primary'
-        case 'ordinary_income': return 'bg-red-50 text-red-600'
-        case 'preferential': return 'bg-blue-50 text-blue-600'
-        case 'special': return 'bg-yellow-50 text-yellow-700'
+        case 'ordinary_income': return 'bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-300'
+        case 'preferential': return 'bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-300'
+        case 'special': return 'bg-yellow-50 text-yellow-700 dark:bg-yellow-500/10 dark:text-yellow-300'
         default: return 'bg-bg text-muted'
     }
 }
@@ -175,7 +175,7 @@ export default function CapitalGainsPillarPage() {
                                     <td className="py-2.5 text-body">{formatCurrency(66201)} – {formatCurrency(545500)}</td>
                                 </tr>
                                 <tr>
-                                    <td className="py-2.5 pr-4 font-semibold text-red-500">20%</td>
+                                    <td className="py-2.5 pr-4 font-semibold text-red-500 dark:text-red-300">20%</td>
                                     <td className="py-2.5 pr-4 text-body">Over {formatCurrency(545500)}</td>
                                     <td className="py-2.5 pr-4 text-body">Over {formatCurrency(613700)}</td>
                                     <td className="py-2.5 text-body">Over {formatCurrency(545500)}</td>

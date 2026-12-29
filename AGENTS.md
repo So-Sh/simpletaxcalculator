@@ -98,7 +98,7 @@ Formula sections must show the actual math, phrased honestly for estimators (e.g
 | Layer | Choice | Notes |
 |---|---|---|
 | Framework | Next.js 16.4.5 (App Router) | Source lives under `src/app`; React 19.2.4; TypeScript |
-| Styling | Tailwind CSS v4 | `@theme` in `src/app/globals.css`; no `tailwind.config.ts` |
+| Styling | Tailwind CSS v4 | `@theme inline` in `src/app/globals.css` maps semantic tokens to CSS variables; no `tailwind.config.ts`. Light/dark themes toggle via `.dark` class on `<html>`, `theme-init` script in `layout.tsx`, and `ThemeToggle.tsx`; use tokens (`bg-bg`, `bg-surface`, `text-primary`, `text-body`, `text-muted`, `text-accent`, `border-border`, `bg-brand`) rather than hardcoded colors. |
 | UI | shadcn/ui + Radix primitives | `src/components/ui`; lucide icons |
 | Data | JSON + MDX | Static imports; no database/API |
 | Blog | MDX + generated manifest | `scripts/generate-blog-manifest.mjs` runs on `prebuild` → `src/generated/blog-posts.json` |

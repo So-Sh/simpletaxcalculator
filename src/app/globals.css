@@ -1,27 +1,96 @@
 @import "tailwindcss";
 
-@theme {
-  --color-primary: #2D3142;
-  --color-accent: #06D6A0;
-  --color-bg: #F8F9FA;
-  --color-surface: #FFFFFF;
-  --color-body: #1a1a1a;
-  --color-muted: #6B7280;
-  --color-border: #E5E7EB;
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  /* Core surfaces */
+  --bg: #f4f8f6;
+  --surface: #ffffff;
+  --surface-soft: #edf5f1;
+  --border: #dbe8e2;
+  --border-strong: #c6d9d1;
+
+  /* Typography */
+  --primary: #14242c;
+  --body: #1d2b31;
+  --muted: #5a6e68;
+
+  /* Brand */
+  --brand: #0f1d24;
+  --accent: #087f5b;
+  --accent-hover: #066b4d;
+  --accent-contrast: #ffffff;
+  --ring: #087f5b;
+
+  /* Effects */
+  --shadow-color: 15 35 28;
+  --hero-glow: rgba(8, 127, 91, 0.13);
+  --hero-glow-2: rgba(56, 189, 248, 0.08);
+  --grid-line: rgba(20, 36, 44, 0.045);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: #071014;
+  --surface: #0e191e;
+  --surface-soft: #0b151a;
+  --border: #21353c;
+  --border-strong: #2e4952;
+
+  --primary: #eef7f4;
+  --body: #dce9e5;
+  --muted: #9bb0a9;
+
+  --brand: #081318;
+  --accent: #36d6a4;
+  --accent-hover: #5be8bc;
+  --accent-contrast: #042018;
+  --ring: #36d6a4;
+
+  --shadow-color: 0 0 0;
+  --hero-glow: rgba(54, 214, 164, 0.12);
+  --hero-glow-2: rgba(56, 189, 248, 0.07);
+  --grid-line: rgba(235, 247, 243, 0.04);
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-brand: var(--brand);
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --text-2xs: 0.65rem;
+  --text-2xs--line-height: 1rem;
 }
 
 @layer base {
   html {
-    color: var(--color-body);
-    background-color: var(--color-bg);
+    color: var(--body);
+    background-color: var(--bg);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
     font-size: 16px;
+    scroll-behavior: smooth;
   }
 
   body {
     line-height: 1.625;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(60rem 36rem at 12% -12%, var(--hero-glow), transparent 60%),
+      radial-gradient(46rem 30rem at 96% 4%, var(--hero-glow-2), transparent 55%);
+    background-attachment: fixed;
+    color: var(--body);
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
   h1,
@@ -30,51 +99,168 @@
   h4,
   h5,
   h6 {
-    color: var(--color-primary);
+    color: var(--primary);
     font-weight: 600;
-    line-height: 1.25;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 26%, transparent);
+    color: var(--primary);
+  }
+
+  input,
+  select,
+  textarea {
+    color: var(--body);
+    background-color: var(--surface);
+    border-color: var(--border);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.75;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
   }
 }
 
 @layer components {
   .btn-accent {
-    background-color: var(--color-accent);
-    color: var(--color-primary);
+    background-color: var(--accent);
+    color: var(--accent-contrast);
     font-weight: 600;
     padding: 0.75rem 1.5rem;
-    border-radius: 0.5rem;
-    transition: all 150ms;
+    border-radius: 0.75rem;
+    transition: all 180ms ease;
     outline: none;
+    box-shadow:
+      0 1px 2px rgb(var(--shadow-color) / 0.08),
+      0 8px 20px -10px color-mix(in srgb, var(--accent) 55%, transparent);
 
     &:hover {
-      filter: brightness(1.05);
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow:
+        0 2px 4px rgb(var(--shadow-color) / 0.10),
+        0 12px 26px -10px color-mix(in srgb, var(--accent) 60%, transparent);
     }
 
     &:active {
-      transform: scale(0.98);
+      transform: translateY(0) scale(0.985);
     }
 
     &:focus-visible {
-      box-shadow: 0 0 0 2px var(--color-accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
   }
 
   .tool-card {
-    background-color: var(--color-surface);
-    border-radius: 0.75rem;
-    border: 1px solid var(--color-border);
+    background-color: var(--surface);
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--surface) 92%, white 8%),
+      var(--surface)
+    );
+    border-radius: 1rem;
+    border: 1px solid var(--border);
     padding: 1.5rem;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    box-shadow:
+      0 1px 2px rgb(var(--shadow-color) / 0.04),
+      0 10px 30px -22px rgb(var(--shadow-color) / 0.28);
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .dark .tool-card {
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--surface) 92%, white 8%),
+      var(--surface)
+    );
   }
 
   .section-label {
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    color: var(--color-muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    color: var(--accent);
     text-transform: uppercase;
   }
+
+  .hero-mesh {
+    background-image:
+      radial-gradient(42rem 28rem at 18% 8%, var(--hero-glow), transparent 68%),
+      radial-gradient(34rem 24rem at 88% 14%, var(--hero-glow-2), transparent 65%);
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(to bottom, black 0%, transparent 88%);
+  }
+
+  .nav-glass {
+    background-color: color-mix(in srgb, var(--surface) 82%, transparent);
+    backdrop-filter: blur(16px) saturate(140%);
+  }
+
+  .footer-surface {
+    background-color: var(--brand);
+    background-image:
+      radial-gradient(36rem 18rem at 12% 0%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%),
+      linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.16));
+  }
+}
+
+/* Keep low-opacity muted text readable in both themes */
+.text-muted\/70,
+.text-muted\/80 {
+  color: var(--muted);
+}
+
+/* In dark mode --primary becomes a light ink for headings; surfaces/buttons
+   that used bg-primary intentionally stay dark brand surfaces. */
+.dark .bg-primary {
+  background-color: var(--brand);
+}
+
+.dark .border-primary {
+  border-color: var(--brand);
+}
+
+.dark .prose {
+  --tw-prose-body: var(--body);
+  --tw-prose-headings: var(--primary);
+  --tw-prose-lead: var(--muted);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bold: var(--primary);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--accent);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--body);
+  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--primary);
+  --tw-prose-pre-code: var(--body);
+  --tw-prose-pre-bg: var(--surface-soft);
+  --tw-prose-th-borders: var(--border-strong);
+  --tw-prose-td-borders: var(--border);
 }
 
 /* Remove number input spinners */
@@ -84,6 +270,16 @@ input[type='number']::-webkit-outer-spin-button {
   margin: 0;
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

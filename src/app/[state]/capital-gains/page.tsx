@@ -194,7 +194,7 @@ export default async function StateCapitalGainsPage({ params }: Props) {
             {[
               { rate: '0%', single: `Up to ${formatCurrency(49450)}`, mfj: `Up to ${formatCurrency(98900)}`, color: 'text-accent' },
               { rate: '15%', single: `${formatCurrency(49451)}–${formatCurrency(545500)}`, mfj: `${formatCurrency(98901)}–${formatCurrency(613700)}`, color: 'text-primary' },
-              { rate: '20%', single: `Over ${formatCurrency(545500)}`, mfj: `Over ${formatCurrency(613700)}`, color: 'text-red-500' },
+              { rate: '20%', single: `Over ${formatCurrency(545500)}`, mfj: `Over ${formatCurrency(613700)}`, color: 'text-red-500 dark:text-red-300' },
             ].map((bracket) => (
               <div key={bracket.rate} className="rounded-lg border border-border bg-bg px-4 py-3">
                 <p className={`text-lg font-semibold mb-2 ${bracket.color}`}>{bracket.rate}</p>

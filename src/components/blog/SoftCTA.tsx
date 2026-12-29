@@ -28,7 +28,7 @@ export function SoftCTA({ heading, body, buttonText, buttonHref }: SoftCTAProps)
         className="
           shrink-0 inline-flex items-center justify-center
           rounded-lg bg-accent hover:bg-accent/90
-          text-sm text-white! font-semibold
+          text-sm text-[var(--accent-contrast)] font-semibold
           px-5 py-2.5 min-h-[44px]
           transition-colors duration-150
           whitespace-nowrap
