@@ -17,7 +17,7 @@ import { webApplicationSchema, faqSchema } from '@/lib/schema'
 export const metadata: Metadata = {
     title: 'Property Tax Estimator 2026 — All 50 States by County',
     description:
-        'Estimate property tax by county for any US state, based on US Census Bureau median effective rates. Updated August 2026.',
+        'Estimate property tax by county for any US state using Census median effective rates, and learn how assessed value and mill rates work. Updated August 2026.',
     alternates: { canonical: '/property-tax' },
     openGraph: {
         title: 'Property Tax Estimator 2026 — All 50 States by County',
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
 }
 
 const RELATED_TOOLS = [
+    { label: 'How Property Tax Is Calculated (Guide)', href: '/blog/how-property-tax-is-calculated' },
     { label: 'Sales Tax Calculator', href: '/sales-tax' },
     { label: 'Gas Tax Calculator', href: '/gas-tax' },
     { label: 'Capital Gains Calculator', href: '/capital-gains' },
@@ -51,6 +52,11 @@ const PILLAR_FAQS = [
         question: 'Why are some counties missing data?',
         answer:
             'A small number of low-population counties are excluded because the Census Bureau\u2019s sample size was too small to produce a reliable estimate. These show as \u201cData not available\u201d rather than an inaccurate figure.',
+    },
+    {
+        question: 'How do I calculate property tax from assessed value?',
+        answer:
+            'Multiply the property\u2019s assessed value by the local mill rate, then divide by 1,000 (one mill equals $1 of tax per $1,000 of assessed value). For example, a $300,000 assessed value at 15 mills would be $300,000 × 0.015 = $4,500 per year. Some jurisdictions apply an assessment ratio to market value first, so check your local assessment notice.',
     },
 ]
 
@@ -116,6 +122,45 @@ export default function PropertyTaxPillarPage() {
                     officialSourceUrl={meta.officialSourceUrl}
                     officialSourceLabel={meta.officialSourceLabel}
                 />
+
+                {/* Assessed value explainer — targets "assessed value calculator" */}
+                <div id="assessed-value" className="tool-card">
+                    <h2 className="text-base font-semibold text-primary mb-1">
+                        Assessed value and property tax: how the math works
+                    </h2>
+                    <p className="text-sm text-muted leading-relaxed mb-4">
+                        Assessed value is the value your local assessor assigns to the property for tax
+                        purposes. It is not always the same as market value: some jurisdictions apply an
+                        assessment ratio (for example, a percentage of market value), then apply the local
+                        mill rate set by the county, city, school district, and other levying bodies.
+                    </p>
+                    <div className="rounded-xl border border-accent/20 bg-accent/5 px-4 py-3 font-mono text-sm text-primary mb-4">
+                        Estimated annual property tax = assessed value × (mill rate ÷ 1,000)
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                        <div className="rounded-xl border border-border bg-bg px-4 py-3">
+                            <p className="text-xs text-muted mb-1">Assessed value</p>
+                            <p className="text-base font-semibold text-primary font-mono">$300,000</p>
+                        </div>
+                        <div className="rounded-xl border border-border bg-bg px-4 py-3">
+                            <p className="text-xs text-muted mb-1">Mill rate</p>
+                            <p className="text-base font-semibold text-primary font-mono">15 mills (1.5%)</p>
+                        </div>
+                        <div className="rounded-xl border border-border bg-bg px-4 py-3">
+                            <p className="text-xs text-muted mb-1">Estimated annual tax</p>
+                            <p className="text-base font-semibold text-accent font-mono">$4,500</p>
+                        </div>
+                    </div>
+                    <p className="text-sm text-muted leading-relaxed">
+                        Our estimator uses the county median effective rate — actual taxes paid divided by
+                        home value — because mill rates and assessment ratios vary by local jurisdiction
+                        and exemptions. Select your state above or read our{' '}
+                        <Link href="/blog/how-property-tax-is-calculated" className="text-accent hover:underline underline-offset-2">
+                            guide to how property tax is actually calculated
+                        </Link>
+                        .
+                    </p>
+                </div>
 
                 {/* State comparison table — sorted highest to lowest median effective rate */}
                 <div className="tool-card">

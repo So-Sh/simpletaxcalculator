@@ -30,13 +30,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const stateData = getStatePropertyTax(slug)
   if (!stateData) return {}
 
+  const meta = getPropertyTaxMeta()
   const range = getStateRateRange(stateData)
 
+  const lowRate = range.lowest ? (range.lowest.medianEffectiveRate * 100).toFixed(2) + '%' : 'N/A'
+  const highRate = range.highest ? (range.highest.medianEffectiveRate * 100).toFixed(2) + '%' : 'N/A'
+
   return {
-    title: `${stateData.name} Property Tax Estimator 2026`,
-    description: `Estimate ${stateData.name} property tax by county. Effective rates range from ${range.lowest ? (range.lowest.medianEffectiveRate * 100).toFixed(2) + '%' : 'N/A'
-      } to ${range.highest ? (range.highest.medianEffectiveRate * 100).toFixed(2) + '%' : 'N/A'
-      } based on US Census data. Covers ${stateData.countyCount} counties.`,
+    title: `${stateData.name} Property Tax Rate 2026 — By County + Estimator`,
+    description: `What is the property tax rate in ${stateData.name}? County median effective rates range from ${lowRate} to ${highRate}. Estimate annual property tax on your home value by county. Updated ${meta.lastUpdated}.`,
     alternates: { canonical: `/${slug}/property-tax` },
   }
 }
@@ -65,6 +67,9 @@ export default async function StatePropertyTaxPage({ params }: Props) {
   const range = getStateRateRange(stateData)
   const sortedCounties = getCountiesSortedByRate(stateData, 'desc')
   const countiesWithoutData = stateData.counties.filter((c) => c.medianEffectiveRate === null)
+  const exampleHomeValue = 300000
+  const exampleLowTax = range.lowest ? range.lowest.medianEffectiveRate * exampleHomeValue : null
+  const exampleHighTax = range.highest ? range.highest.medianEffectiveRate * exampleHomeValue : null
 
   // State-specific FAQs, combined with any hand-written FAQs from the JSON
   const stateFaqs = [
@@ -140,6 +145,38 @@ export default async function StatePropertyTaxPage({ params }: Props) {
                 counties.
               </>
             )}
+          </p>
+        </div>
+
+        {/* Direct answer — targets "property tax rate in [state]" / "how much is property tax in [state]" */}
+        <div className="tool-card border-accent/20 bg-accent/5">
+          <h2 className="text-base font-semibold text-primary mb-1">
+            What is the property tax rate in {stateData.name}?
+          </h2>
+          <p className="text-sm text-body leading-relaxed">
+            {stateData.name} has no single statewide property tax rate — effective rates vary by county.
+            Based on 2024 Census ACS data, county median effective rates range from about{' '}
+            <strong>{range.lowest ? formatPercent(range.lowest.medianEffectiveRate) : 'N/A'}</strong>
+            {range.lowest ? ` in ${range.lowest.name}` : ''} to about{' '}
+            <strong>{range.highest ? formatPercent(range.highest.medianEffectiveRate) : 'N/A'}</strong>
+            {range.highest ? ` in ${range.highest.name}` : ''}.
+          </p>
+          <h3 className="text-sm font-semibold text-primary mt-3 mb-1">
+            How much is property tax in {stateData.name}?
+          </h3>
+          <p className="text-sm text-body leading-relaxed">
+            On a {formatCurrency(exampleHomeValue)} home, annual property tax would be roughly{' '}
+            <strong>{exampleLowTax !== null ? formatCurrency(exampleLowTax) : 'N/A'}</strong> to{' '}
+            <strong>{exampleHighTax !== null ? formatCurrency(exampleHighTax) : 'N/A'}</strong>{' '}
+            depending on the county. Enter your home value and select your county in the estimator
+            below for a closer estimate. Actual bills depend on assessed value, exemptions, and local
+            mill rates — see how{' '}
+            <Link href="/property-tax#assessed-value" className="text-accent hover:underline underline-offset-2">
+              assessed value affects property tax
+            </Link>.
+          </p>
+          <p className="text-xs text-muted mt-2">
+            Source: {meta.officialSourceLabel} · {meta.dataAsOf} · data updated {meta.lastUpdated}.
           </p>
         </div>
 

@@ -34,9 +34,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const stateData = getStateInheritanceTax(slug)
   if (!stateData) return {}
 
+  const taxable = stateData.beneficiaryClasses.filter((bc) => bc.rate !== 0)
+  const rates = taxable.flatMap((bc) => {
+    if (bc.rate !== null) return [bc.rate]
+    if (bc.rateRange) return [bc.rateRange.min, bc.rateRange.max]
+    if (bc.brackets && bc.brackets.length > 0) return bc.brackets.flatMap((b) => [b.rate])
+    return []
+  })
+  const minRate = rates.length > 0 ? Math.min(...rates) : null
+  const maxRate = rates.length > 0 ? Math.max(...rates) : null
+  const rangeText =
+    minRate !== null && maxRate !== null
+      ? minRate === maxRate
+        ? `The inheritance tax rate is ${(minRate * 100).toFixed(1).replace(/\.0$/, '')}%.`
+        : `Inheritance tax rates range from ${(minRate * 100).toFixed(1).replace(/\.0$/, '')}% to ${(maxRate * 100).toFixed(1).replace(/\.0$/, '')}% by beneficiary class.`
+      : 'Inheritance tax rates depend on your relationship to the deceased.'
+
   return {
-    title: `${stateData.name} Inheritance Tax Calculator 2026`,
-    description: `Calculate ${stateData.name} inheritance tax by beneficiary class. ${stateData.name} is one of only 5 US states with an inheritance tax. Rates, exemptions, and examples updated for 2026.`,
+    title: `${stateData.name} Inheritance Tax Rates 2026 + Calculator`,
+    description: `What is the inheritance tax rate in ${stateData.name}? ${rangeText} See exemptions by relationship and estimate your 2026 inheritance tax.`,
     alternates: { canonical: `/${slug}/inheritance-tax` },
   }
 }
@@ -59,6 +75,21 @@ export default async function StateInheritanceTaxPage({ params }: Props) {
 
   const exemptClasses = stateData.beneficiaryClasses.filter((bc) => bc.rate === 0)
   const taxableClasses = stateData.beneficiaryClasses.filter((bc) => bc.rate !== 0)
+
+  const shortClassLabel = (label: string) => label.split(' — ')[0]
+  const classRateLabel = (bc: (typeof stateData.beneficiaryClasses)[number]) => {
+    if (bc.rate === 0) return 'exempt'
+    if (bc.rate !== null) return formatPercent(bc.rate)
+    if (bc.rateRange) return `${formatPercent(bc.rateRange.min)}–${formatPercent(bc.rateRange.max)}`
+    if (bc.brackets && bc.brackets.length > 0) {
+      const max = Math.max(...bc.brackets.map((b) => b.rate))
+      return `up to ${formatPercent(max)}`
+    }
+    return 'varies'
+  }
+  const classSummary = stateData.beneficiaryClasses
+    .map((bc) => `${shortClassLabel(bc.class)}: ${classRateLabel(bc)}`)
+    .join('; ')
 
   // State-specific FAQs — every page covers the federal estate tax layer too,
   // per AGENTS.md's content requirement for inheritance-tax pages.
@@ -138,6 +169,24 @@ export default async function StateInheritanceTaxPage({ params }: Props) {
                 {stateData.name} is one of only 5 US states with an inheritance tax. {stateData.exemptionNote}
               </>
             )}
+          </p>
+        </div>
+
+        {/* Direct answer — targets "[state] inheritance tax" / rates queries */}
+        <div className="tool-card border-accent/20 bg-accent/5">
+          <h2 className="text-base font-semibold text-primary mb-1">
+            What is the inheritance tax rate in {stateData.name}?
+          </h2>
+          <p className="text-sm text-body leading-relaxed">
+            {stateData.name} inheritance tax rates depend on your relationship to the deceased:{' '}
+            {classSummary}.
+          </p>
+          <p className="text-sm text-body leading-relaxed mt-2">
+            {stateData.exemptionNote} Use the calculator below to estimate tax by beneficiary
+            relationship and inherited amount.
+          </p>
+          <p className="text-xs text-muted mt-2">
+            Source: {stateData.officialSourceLabel} · Rates updated for 2026.
           </p>
         </div>
 
