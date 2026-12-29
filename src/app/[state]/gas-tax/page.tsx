@@ -24,9 +24,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const stateData = getStateGasTax(slug)
   if (!stateData) return {}
 
+  const gas = stateData.gasoline.combinedRateCents.toFixed(1)
+  const diesel = stateData.diesel.combinedRateCents.toFixed(1)
+
   return {
-    title: `${stateData.name} Gas Tax Calculator 2026`,
-    description: `${stateData.name} gas tax is ${stateData.gasoline.combinedRateCents.toFixed(1)}¢/gal for gasoline and ${stateData.diesel.combinedRateCents.toFixed(1)}¢/gal for diesel (all fees included). Combined with federal tax, see your per-fill-up cost.`,
+    title: `${stateData.name} Gas Tax 2026: ${gas}¢/gal + Calculator`,
+    description: `How much is the gas tax in ${stateData.name}? State gasoline tax is ${gas}¢/gal and diesel is ${diesel}¢/gal in 2026. See the total with federal tax and calculate per fill-up.`,
     alternates: { canonical: `/${slug}/gas-tax` },
   }
 }
@@ -74,8 +77,8 @@ export default async function StateGasTaxPage({ params }: Props) {
   // State-specific FAQs
   const stateFaqs = [
     {
-      question: `What is the gas tax in ${stateData.name}?`,
-      answer: `${stateData.name}'s state gasoline tax is ${formatCents(gasCombined)} per gallon (all fees included${gasHasDiff ? `; excise-only is ${formatCents(gasExcise)}` : ''}) and the diesel tax is ${formatCents(dieselCombined)} per gallon${dieselHasDiff ? ` (excise-only: ${formatCents(dieselExcise)})` : ''}. Combined with the federal 18.4¢/gal gasoline excise and 0.1¢/gal LUST fee, drivers in ${stateData.name} pay a total of ${formatCents(totalGasCents)} per gallon of gasoline in state and federal taxes.`,
+      question: `How much is the gas tax in ${stateData.name}?`,
+      answer: `The gas tax in ${stateData.name} is ${formatCents(gasCombined)} per gallon on gasoline and ${formatCents(dieselCombined)} per gallon on diesel in state taxes and fees${gasHasDiff ? ` (the base gasoline excise rate is ${formatCents(gasExcise)}/gal)` : ''}. Including the federal 18.4¢/gal gasoline excise tax and 0.1¢/gal LUST fee, the total gasoline tax is ${formatCents(totalGasCents)} per gallon.`,
     },
     {
       question: `How much gas tax do I pay on a full tank in ${stateData.name}?`,
@@ -131,8 +134,28 @@ export default async function StateGasTaxPage({ params }: Props) {
           </p>
         </div>
 
-        {news && <GasTaxNewsBox news={news} />}
+        {/* Direct answer — targets "how much is the gas tax in [state]" */}
+        <div className="tool-card border-accent/20 bg-accent/5">
+          <h2 className="text-base font-semibold text-primary mb-1">
+            How much is the gas tax in {stateData.name}?
+          </h2>
+          <p className="text-sm text-body leading-relaxed">
+            {stateData.name}&apos;s state gasoline tax is{' '}
+            <strong>{formatCents(gasCombined)} per gallon</strong> and the diesel tax is{' '}
+            <strong>{formatCents(dieselCombined)} per gallon</strong> (all state taxes and fees
+            included{gasHasDiff ? `; the base excise rate is ${formatCents(gasExcise)}/gal` : ''}).
+            Including the federal {formatCents(FEDERAL_GAS_CENTS)} gasoline excise tax and{' '}
+            {formatCents(FEDERAL_LUST)} LUST fee, the total gasoline tax in {stateData.name} is{' '}
+            <strong>{formatCents(totalGasCents)} per gallon</strong>.
+          </p>
+          <p className="text-xs text-muted mt-2">
+            Source: {stateData.officialSourceLabel}. Rates last updated {meta.lastUpdated}
+            {meta.dataAsOf ? ` · Data as of ${meta.dataAsOf}` : ''}. Use the calculator below to
+            estimate tax on any fill-up size.
+          </p>
+        </div>
 
+        {news && <GasTaxNewsBox news={news} />}
 
         {/* Rate highlight cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

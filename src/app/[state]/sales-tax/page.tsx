@@ -23,16 +23,31 @@ export async function generateStaticParams() {
     .map((s) => ({ state: s.slug }))
 }
 
+function formatPercent(n: number) {
+  return (n * 100).toFixed(2).replace(/\.?0+$/, '') + '%'
+}
+
+function getCountyRateRange(counties: { rate: number }[]) {
+  const rates = counties.map((c) => c.rate).filter((r) => Number.isFinite(r))
+  if (rates.length === 0) return null
+  return { min: Math.min(...rates), max: Math.max(...rates) }
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { state: slug } = await params
   const data = getTaxTypeData(slug, 'sales-tax')
   if (!data) return {}
 
-  const rate = (data.rates.state * 100).toFixed(2)
+  const rate = formatPercent(data.rates.state)
+  const range = getCountyRateRange(data.counties)
+  const rangeText =
+    range && range.max > range.min
+      ? ` Local combined: ${formatPercent(range.min)}–${formatPercent(range.max)}.`
+      : ''
 
   return {
-    title: `${data.stateName} Sales Tax Calculator 2026`,
-    description: `Calculate ${data.stateName} sales tax instantly. Includes county and city rates, real purchase examples, and ${data.stateName}'s ${rate}% state rate. Rates updated for ${data.lastUpdated}.`,
+    title: `${data.stateName} Sales Tax Rate 2026: ${rate} + Calculator`,
+    description: `What is the sales tax rate in ${data.stateName}? State: ${rate}.${rangeText} Look up county/city rates and calculate sales tax. Updated ${data.lastUpdated}.`,
     alternates: { canonical: `/${slug}/sales-tax` },
   }
 }
@@ -41,6 +56,14 @@ export default async function StateSalesTaxPage({ params }: Props) {
   const { state: slug } = await params
   const data = getTaxTypeData(slug, 'sales-tax')
   if (!data) notFound()
+
+  const rate = formatPercent(data.rates.state)
+  const range = getCountyRateRange(data.counties)
+  const localRateText = range
+    ? range.max > range.min
+      ? `Local county and city combined rates in our table range from ${formatPercent(range.min)} to ${formatPercent(range.max)}, so the rate you pay depends on where you buy.`
+      : `Local combined rates in our table are ${formatPercent(range.min)}; select your county below to confirm.`
+    : 'Local rates vary by county and city; select your county below for the combined rate.'
 
   const appSchema = webApplicationSchema(`${data.stateName} Sales Tax Calculator`)
   const faqSchemaData = faqSchema(data.faqs)
@@ -64,6 +87,21 @@ export default async function StateSalesTaxPage({ params }: Props) {
             {data.stateName} Sales Tax Calculator
           </h1>
           <p className="text-sm text-muted leading-relaxed max-w-xl">{data.customIntro}</p>
+        </div>
+
+        {/* Direct answer — targets "what is the sales tax rate in [state]" / lookup */}
+        <div className="tool-card border-accent/20 bg-accent/5">
+          <h2 className="text-base font-semibold text-primary mb-1">
+            What is the sales tax rate in {data.stateName}?
+          </h2>
+          <p className="text-sm text-body leading-relaxed">
+            The {data.stateName} state sales tax rate is <strong>{rate}</strong>. {localRateText}{' '}
+            Use the sales tax lookup and calculator below to select your county or city and
+            calculate the exact combined rate on a purchase.
+          </p>
+          <p className="text-xs text-muted mt-2">
+            Source: {data.officialSourceLabel}. Rates updated {data.lastUpdated}.
+          </p>
         </div>
 
         <TaxCalculator

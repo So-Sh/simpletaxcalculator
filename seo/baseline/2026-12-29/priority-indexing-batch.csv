@@ -1,0 +1,77 @@
+batch,priority,url,reason
+batch-1,1,https://simpletaxcalculator.app/illinois/sales-tax,GSC crawled currently not indexed
+batch-1,1,https://simpletaxcalculator.app/ohio/property-tax,GSC discovered currently not indexed
+batch-1,1,https://simpletaxcalculator.app/nebraska/gas-tax,GSC crawled currently not indexed
+batch-1,1,https://simpletaxcalculator.app/illinois/capital-gains,GSC crawled currently not indexed
+batch-1,1,https://simpletaxcalculator.app/iowa/sales-tax,GSC crawled currently not indexed
+batch-1,1,https://simpletaxcalculator.app/minnesota/property-tax,GSC crawled currently not indexed
+batch-1,1,https://simpletaxcalculator.app/alabama/sales-tax,GSC crawled currently not indexed
+batch-1,1,https://simpletaxcalculator.app/mississippi/capital-gains,GSC crawled currently not indexed
+batch-1,1,https://simpletaxcalculator.app/tennessee,GSC crawled currently not indexed
+batch-1,1,https://simpletaxcalculator.app/south-dakota/property-tax,GSC crawled currently not indexed
+batch-2,1,https://simpletaxcalculator.app/arkansas,GSC crawled currently not indexed
+batch-2,1,https://simpletaxcalculator.app/arkansas/capital-gains,GSC crawled currently not indexed
+batch-2,1,https://simpletaxcalculator.app/alabama/capital-gains,GSC crawled currently not indexed
+batch-2,1,https://simpletaxcalculator.app/delaware/property-tax,GSC crawled currently not indexed
+batch-2,1,https://simpletaxcalculator.app/south-carolina,GSC crawled currently not indexed
+batch-2,1,https://simpletaxcalculator.app/south-dakota/capital-gains,GSC crawled currently not indexed
+batch-2,1,https://simpletaxcalculator.app/north-dakota/property-tax,GSC crawled currently not indexed
+batch-2,1,https://simpletaxcalculator.app/massachusetts,GSC crawled currently not indexed
+batch-2,1,https://simpletaxcalculator.app/new-jersey/home-affordability/hudson-county,GSC crawled currently not indexed
+batch-2,1,https://simpletaxcalculator.app/california/home-affordability/calaveras-county,GSC crawled currently not indexed
+batch-3,1,https://simpletaxcalculator.app/blog/how-state-gas-taxes-work,GSC crawled currently not indexed
+batch-3,1,https://simpletaxcalculator.app/utah/capital-gains,GSC crawled currently not indexed
+batch-3,1,https://simpletaxcalculator.app/new-york/capital-gains,GSC crawled currently not indexed
+batch-3,1,https://simpletaxcalculator.app/missouri,GSC crawled currently not indexed
+batch-3,1,https://simpletaxcalculator.app/michigan,GSC crawled currently not indexed
+batch-3,1,https://simpletaxcalculator.app/hawaii/property-tax,GSC crawled currently not indexed
+batch-3,1,https://simpletaxcalculator.app/florida,GSC discovered currently not indexed
+batch-3,1,https://simpletaxcalculator.app/georgia/capital-gains,GSC discovered currently not indexed
+batch-3,1,https://simpletaxcalculator.app/illinois,GSC discovered currently not indexed
+batch-3,1,https://simpletaxcalculator.app/iowa,GSC discovered currently not indexed
+batch-4,1,https://simpletaxcalculator.app/kentucky/inheritance-tax,GSC discovered currently not indexed
+batch-4,1,https://simpletaxcalculator.app/new-jersey,GSC discovered currently not indexed
+batch-4,1,https://simpletaxcalculator.app/ohio,GSC discovered currently not indexed
+batch-4,1,https://simpletaxcalculator.app/rhode-island/property-tax,GSC discovered currently not indexed
+batch-4,1,https://simpletaxcalculator.app/texas/home-affordability,GSC discovered currently not indexed
+batch-4,1,https://simpletaxcalculator.app/washington/sales-tax,GSC discovered currently not indexed
+batch-4,2,https://simpletaxcalculator.app/alaska,New state hub (previously 404/missing)
+batch-4,2,https://simpletaxcalculator.app/montana,New state hub (previously 404/missing)
+batch-4,2,https://simpletaxcalculator.app/new-hampshire,New state hub (previously 404/missing)
+batch-4,2,https://simpletaxcalculator.app/oregon,New state hub (previously 404/missing)
+batch-5,2,https://simpletaxcalculator.app/dc,New state hub (previously 404/missing)
+batch-5,3,https://simpletaxcalculator.app/california/sales-tax,Top GSC page: 4 clicks / 6630 imp / CTR 0.06% / pos 40.96
+batch-5,3,https://simpletaxcalculator.app/indiana/gas-tax,Top GSC page: 26 clicks / 4956 imp / CTR 0.52% / pos 9.52
+batch-5,3,https://simpletaxcalculator.app/capital-gains,Top GSC page: 3 clicks / 4466 imp / CTR 0.07% / pos 38.47
+batch-5,3,https://simpletaxcalculator.app/gas-tax,Top GSC page: 76 clicks / 3684 imp / CTR 2.06% / pos 17.57
+batch-5,3,https://simpletaxcalculator.app/arizona/sales-tax,Top GSC page: 4 clicks / 2999 imp / CTR 0.13% / pos 34.12
+batch-5,3,https://simpletaxcalculator.app/ohio/sales-tax,Top GSC page: 4 clicks / 2563 imp / CTR 0.16% / pos 24.66
+batch-5,3,https://simpletaxcalculator.app/california/gas-tax,Top GSC page: 27 clicks / 2561 imp / CTR 1.05% / pos 14.45
+batch-5,3,https://simpletaxcalculator.app/minnesota/sales-tax,Top GSC page: 2 clicks / 2347 imp / CTR 0.09% / pos 27.51
+batch-5,3,https://simpletaxcalculator.app/texas/sales-tax,Top GSC page: 2 clicks / 2262 imp / CTR 0.09% / pos 38.65
+batch-6,3,https://simpletaxcalculator.app/tennessee/gas-tax,Top GSC page: 9 clicks / 1854 imp / CTR 0.49% / pos 9.72
+batch-6,3,https://simpletaxcalculator.app/nevada/gas-tax,Top GSC page: 8 clicks / 1513 imp / CTR 0.53% / pos 7.83
+batch-6,3,https://simpletaxcalculator.app/illinois/gas-tax,Top GSC page: 11 clicks / 1500 imp / CTR 0.73% / pos 12.96
+batch-6,3,https://simpletaxcalculator.app/pennsylvania/sales-tax,Top GSC page: 0 clicks / 1462 imp / CTR 0% / pos 20.77
+batch-6,3,https://simpletaxcalculator.app/blog/gas-tax-changes-by-state-2026,Top GSC page: 24 clicks / 1439 imp / CTR 1.67% / pos 8.3
+batch-6,3,https://simpletaxcalculator.app/florida/sales-tax,Top GSC page: 0 clicks / 1192 imp / CTR 0% / pos 27.86
+batch-6,3,https://simpletaxcalculator.app/north-carolina/gas-tax,Top GSC page: 11 clicks / 1118 imp / CTR 0.98% / pos 15.82
+batch-6,3,https://simpletaxcalculator.app/nevada/sales-tax,Top GSC page: 0 clicks / 1103 imp / CTR 0% / pos 9.88
+batch-6,3,https://simpletaxcalculator.app/california/home-affordability/los-angeles-county,Top GSC page: 0 clicks / 1071 imp / CTR 0% / pos 17.08
+batch-6,3,https://simpletaxcalculator.app/texas/property-tax,Top GSC page: 0 clicks / 1063 imp / CTR 0% / pos 28.1
+batch-7,3,https://simpletaxcalculator.app/pennsylvania/gas-tax,Top GSC page: 8 clicks / 949 imp / CTR 0.84% / pos 14.34
+batch-7,3,https://simpletaxcalculator.app/arkansas/sales-tax,Top GSC page: 1 clicks / 863 imp / CTR 0.12% / pos 13.66
+batch-7,3,https://simpletaxcalculator.app/california,Top GSC page: 0 clicks / 818 imp / CTR 0% / pos 45.04
+batch-7,3,https://simpletaxcalculator.app/california/home-affordability/san-diego-county,Top GSC page: 1 clicks / 704 imp / CTR 0.14% / pos 22.58
+batch-7,3,https://simpletaxcalculator.app/iowa/gas-tax,Top GSC page: 0 clicks / 684 imp / CTR 0% / pos 8.13
+batch-7,3,https://simpletaxcalculator.app/ohio/gas-tax,Top GSC page: 3 clicks / 638 imp / CTR 0.47% / pos 16.54
+batch-7,3,https://simpletaxcalculator.app/california/home-affordability/orange-county,Top GSC page: 1 clicks / 620 imp / CTR 0.16% / pos 15.28
+batch-7,3,https://simpletaxcalculator.app/washington/gas-tax,Top GSC page: 6 clicks / 571 imp / CTR 1.05% / pos 14.25
+batch-7,3,https://simpletaxcalculator.app/delaware/gas-tax,Top GSC page: 2 clicks / 547 imp / CTR 0.37% / pos 7.37
+batch-7,3,https://simpletaxcalculator.app/new-jersey/sales-tax,Top GSC page: 1 clicks / 483 imp / CTR 0.21% / pos 13.93
+batch-8,3,https://simpletaxcalculator.app/inheritance-tax,Top GSC page: 0 clicks / 462 imp / CTR 0% / pos 28.7
+batch-8,3,https://simpletaxcalculator.app/new-jersey/inheritance-tax,Top GSC page: 1 clicks / 452 imp / CTR 0.22% / pos 28.28
+batch-8,3,https://simpletaxcalculator.app/minnesota,Top GSC page: 1 clicks / 442 imp / CTR 0.23% / pos 33.22
+batch-8,3,https://simpletaxcalculator.app/new-york/sales-tax,Top GSC page: 1 clicks / 418 imp / CTR 0.24% / pos 10.74
+batch-8,3,https://simpletaxcalculator.app/california/home-affordability/san-francisco-county,Top GSC page: 2 clicks / 414 imp / CTR 0.48% / pos 20.79
+batch-8,3,https://simpletaxcalculator.app/blog/ev-registration-fees-by-state,Top GSC page: 1 clicks / 413 imp / CTR 0.24% / pos 25.25
