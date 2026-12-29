@@ -5,8 +5,12 @@ import { useState } from 'react'
 
 const tools = [
     { label: 'Sales Tax', href: '/sales-tax' },
-    { label: 'Capital Gains', href: '/capital-gains' },
+    { label: 'Property Tax', href: '/property-tax' },
     { label: 'Gas Tax', href: '/gas-tax' },
+    { label: 'Capital Gains', href: '/capital-gains' },
+    { label: 'Inheritance', href: '/inheritance-tax' },
+    { label: 'Affordability', href: '/home-affordability' },
+    { label: 'Blog', href: '/blog' },
 ]
 
 export default function Navbar() {
@@ -32,7 +36,7 @@ export default function Navbar() {
                 </Link>
 
                 {/* Desktop nav */}
-                <nav className="hidden md:flex items-center gap-1">
+                <nav className="hidden lg:flex items-center gap-1">
                     {tools.map((tool) => (
                         <Link prefetch={false}
                             key={tool.href}
@@ -46,7 +50,7 @@ export default function Navbar() {
 
                 {/* Mobile menu button */}
                 <button
-                    className="md:hidden p-2 rounded-md text-muted hover:text-primary hover:bg-bg transition-colors"
+                    className="lg:hidden p-2 rounded-md text-muted hover:text-primary hover:bg-bg transition-colors"
                     onClick={() => setOpen(!open)}
                     aria-label="Toggle menu"
                 >
@@ -64,7 +68,7 @@ export default function Navbar() {
 
             {/* Mobile menu */}
             {open && (
-                <div className="md:hidden border-t border-border bg-surface px-4 py-3 flex flex-col gap-1">
+                <div className="lg:hidden border-t border-border bg-surface px-4 py-3 flex flex-col gap-1">
                     {tools.map((tool) => (
                         <Link prefetch={false}
                             key={tool.href}

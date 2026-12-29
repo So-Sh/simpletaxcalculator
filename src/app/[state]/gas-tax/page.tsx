@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Script from 'next/script'
 import Link from 'next/link'
 import ToolPageLayout from '@/components/layout/ToolPageLayout'
 import GasTaxCalculator from '@/components/tax/GasTaxCalculator'
@@ -26,8 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!stateData) return {}
 
   return {
-    title: `${stateData.name} Gas Tax Calculator 2026 — simpletaxcalculator.app`,
+    title: `${stateData.name} Gas Tax Calculator 2026`,
     description: `${stateData.name} gas tax is ${stateData.gasoline.combinedRateCents.toFixed(1)}¢/gal for gasoline and ${stateData.diesel.combinedRateCents.toFixed(1)}¢/gal for diesel (all fees included). Combined with federal tax, see your per-fill-up cost.`,
+    alternates: { canonical: `/${slug}/gas-tax` },
   }
 }
 
@@ -96,16 +96,13 @@ export default async function StateGasTaxPage({ params }: Props) {
   const relatedTools = [
     { label: `${stateData.name} Sales Tax Calculator`, href: `/${slug}/sales-tax` },
     { label: 'Gas Tax — All States', href: '/gas-tax' },
-    { label: 'Self-Employment Tax Calculator', href: '/self-employment-tax' },
     { label: 'Capital Gains Calculator', href: '/capital-gains' },
   ]
 
   return (
     <>
-      <Script id="schema-webapp" type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
-      <Script id="schema-faq" type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
+      <script id="schema-webapp" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+      <script id="schema-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
 
       <ToolPageLayout>
 

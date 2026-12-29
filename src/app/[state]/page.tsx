@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { getStateMeta, getStateData, getAllStateSlugs } from '@/lib/rates'
+import { getStateMeta, getAllStateSlugs } from '@/lib/rates'
 
 interface Props {
     params: Promise<{ state: string }>
@@ -17,8 +17,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!meta) return {}
 
     return {
-        title: `${meta.name} Tax Calculators 2026 — simpletaxcalculator.app`,
+        title: `${meta.name} Tax Calculators 2026`,
         description: `Free tax calculators for ${meta.name}. Sales tax, property tax, and more — state-specific rates updated for 2026.`,
+        alternates: { canonical: `/${slug}` },
     }
 }
 
@@ -56,9 +57,8 @@ const TAX_TYPE_LABELS: Record<string, { label: string; description: string }> = 
 export default async function StateHubPage({ params }: Props) {
     const { state: slug } = await params
     const meta = getStateMeta(slug)
-    const stateFile = getStateData(slug)
 
-    if (!meta || !stateFile) notFound()
+    if (!meta) notFound()
 
     return (
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">

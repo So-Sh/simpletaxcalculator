@@ -1,8 +1,8 @@
 CONTENT.md — Blog & Content Strategy for simpletaxcalculator.app
-Companion to CLAUDE.md. Read TEAM.md alongside this file before assigning or writing any post — author credentials drive what each person should and shouldn't write.
+Companion to AGENTS.md. Read TEAM.md alongside this file before assigning or writing any post — author credentials drive what each person should and shouldn't write.
 
 Why a blog, given this is a pSEO/calculator site
-The core site (CLAUDE.md) is built on programmatic SEO: state × tax-type calculator/estimator pages. pSEO is good at capturing long-tail, low-competition, geographically-specific search intent, but it has a structural weakness: calculator pages almost never earn backlinks. Nobody links to a tax calculator the way they link to an article, a dataset, or an explainer.
+The core site (AGENTS.md) is built on programmatic SEO: state × tax-type calculator/estimator pages. pSEO is good at capturing long-tail, low-competition, geographically-specific search intent, but it has a structural weakness: calculator pages almost never earn backlinks. Nobody links to a tax calculator the way they link to an article, a dataset, or an explainer.
 
 Current GSC data shows the consequence directly: the site has real impression volume across the right keywords, but rankings cluster at position 50-90 on competitive head terms (e.g. "california sales tax calculator," "texas sales tax calculator"), against competitors (TaxJar, Avalara, SmartAsset, NerdWallet, Calculator.net) with much higher domain authority. pSEO alone is likely sufficient to reach Journey by Mediavine (1K sessions/mo) by winning the long tail, but is unlikely to be sufficient to reach full Mediavine (50K sessions/mo) without raising domain authority first.
 
@@ -37,10 +37,10 @@ Saeed Davari (Technical Architect & Founder) — owns founder/builder content: h
 
 When in doubt about which author fits a topic, ask: "Is this post explaining what a number means for the reader's taxes (Talha), presenting/ranking data (Ray), or explaining how the site itself works (Saeed)?"
 
-Data vintage and accuracy rules for content (see also CLAUDE.md → Data sourcing & vintage rules)
+Data vintage and accuracy rules for content (see also AGENTS.md → Data sourcing & vintage rules)
 Any post built on a dataset must state the data's actual vintage in the body text, not just a footnote. A 2026-dated blog post using 2024 Census ACS data must say so plainly — e.g. "based on the most recent available Census data (2024)" — early in the post. Titles can use the current year if that matches search intent (e.g. "Property Tax Trends 2026"), but the body must immediately clarify the underlying data's real vintage. Burying this in fine print is a YMYL accuracy risk, not just a nitpick.
 
-Before publishing, check whether a newer version of the underlying dataset has actually been released — don't assume the data on hand is the latest without checking. (Context: ACS 1-year estimates are typically released each September for the prior year; the property tax dataset in property-tax.json was confirmed current as of mid-2026, with no 2025 ACS data yet available.)
+Before publishing, check whether a newer version of the underlying dataset has actually been released — don't assume the data on hand is the latest without checking. (Context: ACS 1-year estimates are typically released each September for the prior year; the property tax dataset in property-tax-2024.json was confirmed current as of mid-2026, with no 2025 ACS data yet available.)
 
 Planned content cluster — property tax data (Ray)
 These three reuse the same underlying property-tax.json dataset, so should be produced as a batch:

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Script from 'next/script'
 import Link from 'next/link'
 import ToolPageLayout from '@/components/layout/ToolPageLayout'
 import TaxCalculator from '@/components/tax/TaxCalculator'
@@ -11,7 +10,7 @@ import ExampleScenarios from '@/components/tax/ExampleScenarios'
 import TaxFreeWeekends from '@/components/tax/TaxFreeWeekends'
 import FaqAccordion from '@/components/tax/FaqAccordion'
 import RelatedTools from '@/components/tax/RelatedTools'
-import { getTaxTypeData, getAllStateSlugs } from '@/lib/rates'
+import { getTaxTypeData, getAllStates } from '@/lib/rates'
 import { webApplicationSchema, faqSchema } from '@/lib/schema'
 
 interface Props {
@@ -19,7 +18,9 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  return getAllStateSlugs()
+  return getAllStates()
+    .filter((s) => s.availableTaxTypes.includes('sales-tax'))
+    .map((s) => ({ state: s.slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -30,8 +31,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const rate = (data.rates.state * 100).toFixed(2)
 
   return {
-    title: `${data.stateName} Sales Tax Calculator 2026 — simpletaxcalculator.app`,
+    title: `${data.stateName} Sales Tax Calculator 2026`,
     description: `Calculate ${data.stateName} sales tax instantly. Includes county and city rates, real purchase examples, and ${data.stateName}'s ${rate}% state rate. Rates updated for ${data.lastUpdated}.`,
+    alternates: { canonical: `/${slug}/sales-tax` },
   }
 }
 
@@ -45,10 +47,8 @@ export default async function StateSalesTaxPage({ params }: Props) {
 
   return (
     <>
-      <Script id="schema-webapp" type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
-      <Script id="schema-faq" type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
+      <script id="schema-webapp" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+      <script id="schema-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
 
       <ToolPageLayout>
         <p className="text-xs text-muted">

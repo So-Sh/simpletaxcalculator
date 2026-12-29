@@ -2,8 +2,11 @@ import Link from 'next/link'
 
 const tools = [
     { label: 'Sales Tax Calculator', href: '/sales-tax' },
-    { label: 'Capital Gains Calculator', href: '/capital-gains' },
+    { label: 'Property Tax Estimator', href: '/property-tax' },
     { label: 'Gas Tax Calculator', href: '/gas-tax' },
+    { label: 'Capital Gains Calculator', href: '/capital-gains' },
+    { label: 'Inheritance Tax Calculator', href: '/inheritance-tax' },
+    { label: 'Home Affordability Estimator', href: '/home-affordability' },
 ]
 
 const company = [

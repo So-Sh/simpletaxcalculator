@@ -1,7 +1,6 @@
 // app/[state]/home-affordability/[county]/page.tsx
 
 import type { Metadata } from 'next'
-import Script from 'next/script'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import ToolPageLayout from '@/components/layout/ToolPageLayout'
@@ -37,12 +36,13 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
     const data = getCountyAffordabilityData(state, county)
     if (!data) return {}
 
-    const title = `Home Affordability in ${data.countyName}, ${data.stateAbbreviation} — 2026 Estimator`
+    const title = `How Much House Can I Afford in ${data.countyName}, ${data.stateAbbreviation}? — 2026 Estimator`
     const description = `Estimate how much home you could afford in ${data.countyName}, ${data.stateName}, based on your income, then compare against Zillow's typical home value for the county.`
 
     return {
         title,
         description,
+        alternates: { canonical: `/${state}/home-affordability/${county}` },
         openGraph: { title, description },
     }
 }
@@ -154,12 +154,9 @@ export default async function CountyHomeAffordabilityPage({ params }: { params: 
 
     return (
         <>
-            <Script id="schema-webapp" type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
-            <Script id="schema-faq" type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
-            <Script id="schema-breadcrumb" type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchemaData) }} />
+            <script id="schema-webapp" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+            <script id="schema-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
+            <script id="schema-breadcrumb" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchemaData) }} />
 
             <ToolPageLayout>
 
@@ -200,7 +197,7 @@ export default async function CountyHomeAffordabilityPage({ params }: { params: 
                     officialSourceLabel={meta.officialSourceLabel}
                 />
 
-                {/* Formula section — exposes the actual math, per CLAUDE.md's formula-section rule */}
+                {/* Formula section — exposes the actual math, per AGENTS.md's formula-section rule */}
                 <div className="tool-card">
                     <h2 className="text-base font-semibold text-primary mb-2">How we estimate this</h2>
                     <p className="text-sm text-body font-mono leading-relaxed">

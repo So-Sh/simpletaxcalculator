@@ -1,7 +1,6 @@
 // app/home-affordability/page.tsx
 
 import type { Metadata } from 'next'
-import Script from 'next/script'
 import Link from 'next/link'
 import ToolPageLayout from '@/components/layout/ToolPageLayout'
 import DisclaimerBanner from '@/components/tax/DisclaimerBanner'
@@ -20,6 +19,7 @@ export const metadata: Metadata = {
     title: 'Home Affordability Estimator 2026 — All 50 States by County',
     description:
         'Estimate how much home you could afford by county, based on your income, then compare against Zillow\u2019s typical home value for that county. Updated September 2026.',
+    alternates: { canonical: '/home-affordability' },
     openGraph: {
         title: 'Home Affordability Estimator 2026 — All 50 States by County',
         description:
@@ -75,10 +75,8 @@ export default function HomeAffordabilityPillarPage() {
 
     return (
         <>
-            <Script id="schema-webapp" type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
-            <Script id="schema-faq" type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
+            <script id="schema-webapp" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+            <script id="schema-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
 
             <ToolPageLayout>
 

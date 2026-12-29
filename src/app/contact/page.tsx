@@ -3,8 +3,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Contact Us — simpletaxcalculator.app',
+  title: 'Contact Us',
   description: 'Get in touch with the Simple Tax Calculator team for support, feedback, or data correction requests.',
+  alternates: { canonical: '/contact' },
 }
 
 export default function ContactPage() {

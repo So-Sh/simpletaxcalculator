@@ -1,10 +1,20 @@
 [
   {
-    "slug": "ohio",
-    "name": "Ohio",
-    "abbreviation": "OH",
+    "slug": "alabama",
+    "name": "Alabama",
+    "abbreviation": "AL",
     "availableTaxTypes": [
       "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "alaska",
+    "name": "Alaska",
+    "abbreviation": "AK",
+    "availableTaxTypes": [
       "capital-gains",
       "gas-tax",
       "property-tax"
@@ -22,39 +32,14 @@
     ]
   },
   {
-    "slug": "pennsylvania",
-    "name": "Pennsylvania",
-    "abbreviation": "PA",
+    "slug": "arkansas",
+    "name": "Arkansas",
+    "abbreviation": "AR",
     "availableTaxTypes": [
       "sales-tax",
       "capital-gains",
       "gas-tax",
-      "property-tax",
-      "inheritance-tax"
-    ]
-  },
-  {
-    "slug": "florida",
-    "name": "Florida",
-    "abbreviation": "FL",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax",
-      "home-affordability"
-    ]
-  },
-  {
-    "slug": "texas",
-    "name": "Texas",
-    "abbreviation": "TX",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax",
-      "home-affordability"
+      "property-tax"
     ]
   },
   {
@@ -70,14 +55,48 @@
     ]
   },
   {
-    "slug": "missouri",
-    "name": "Missouri",
-    "abbreviation": "MO",
+    "slug": "colorado",
+    "name": "Colorado",
+    "abbreviation": "CO",
     "availableTaxTypes": [
       "sales-tax",
       "capital-gains",
       "gas-tax",
       "property-tax"
+    ]
+  },
+  {
+    "slug": "connecticut",
+    "name": "Connecticut",
+    "abbreviation": "CT",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "delaware",
+    "name": "Delaware",
+    "abbreviation": "DE",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "florida",
+    "name": "Florida",
+    "abbreviation": "FL",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax",
+      "home-affordability"
     ]
   },
   {
@@ -92,9 +111,9 @@
     ]
   },
   {
-    "slug": "tennessee",
-    "name": "Tennessee",
-    "abbreviation": "TN",
+    "slug": "hawaii",
+    "name": "Hawaii",
+    "abbreviation": "HI",
     "availableTaxTypes": [
       "sales-tax",
       "capital-gains",
@@ -103,53 +122,9 @@
     ]
   },
   {
-    "slug": "north-carolina",
-    "name": "North Carolina",
-    "abbreviation": "NC",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax"
-    ]
-  },
-  {
-    "slug": "virginia",
-    "name": "Virginia",
-    "abbreviation": "VA",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax"
-    ]
-  },
-  {
-    "slug": "colorado",
-    "name": "Colorado",
-    "abbreviation": "CO",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax"
-    ]
-  },
-  {
-    "slug": "washington",
-    "name": "Washington",
-    "abbreviation": "WA",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax"
-    ]
-  },
-  {
-    "slug": "nevada",
-    "name": "Nevada",
-    "abbreviation": "NV",
+    "slug": "idaho",
+    "name": "Idaho",
+    "abbreviation": "ID",
     "availableTaxTypes": [
       "sales-tax",
       "capital-gains",
@@ -169,67 +144,31 @@
     ]
   },
   {
-    "slug": "new-york",
-    "name": "New York",
-    "abbreviation": "NY",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax"
-    ]
-  },
-  {
-    "slug": "new-jersey",
-    "name": "New Jersey",
-    "abbreviation": "NJ",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax",
-      "inheritance-tax",
-      "home-affordability"
-    ]
-  },
-  {
-    "slug": "maryland",
-    "name": "Maryland",
-    "abbreviation": "MD",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax",
-      "inheritance-tax"
-    ]
-  },
-  {
-    "slug": "minnesota",
-    "name": "Minnesota",
-    "abbreviation": "MN",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax"
-    ]
-  },
-  {
-    "slug": "wisconsin",
-    "name": "Wisconsin",
-    "abbreviation": "WI",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax"
-    ]
-  },
-  {
     "slug": "indiana",
     "name": "Indiana",
     "abbreviation": "IN",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "iowa",
+    "name": "Iowa",
+    "abbreviation": "IA",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "kansas",
+    "name": "Kansas",
+    "abbreviation": "KS",
     "availableTaxTypes": [
       "sales-tax",
       "capital-gains",
@@ -250,164 +189,9 @@
     ]
   },
   {
-    "slug": "michigan",
-    "name": "Michigan",
-    "abbreviation": "MI",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax"
-    ]
-  },
-  {
-    "slug": "alabama",
-    "name": "Alabama",
-    "abbreviation": "AL",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax"
-    ]
-  },
-  {
     "slug": "louisiana",
     "name": "Louisiana",
     "abbreviation": "LA",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax"
-    ]
-  },
-  {
-    "slug": "south-carolina",
-    "name": "South Carolina",
-    "abbreviation": "SC",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax"
-    ]
-  },
-  {
-    "slug": "oklahoma",
-    "name": "Oklahoma",
-    "abbreviation": "OK",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax"
-    ]
-  },
-  {
-    "slug": "kansas",
-    "name": "Kansas",
-    "abbreviation": "KS",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax"
-    ]
-  },
-  {
-    "slug": "iowa",
-    "name": "Iowa",
-    "abbreviation": "IA",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax"
-    ]
-  },
-  {
-    "slug": "utah",
-    "name": "Utah",
-    "abbreviation": "UT",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax"
-    ]
-  },
-  {
-    "slug": "arkansas",
-    "name": "Arkansas",
-    "abbreviation": "AR",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax"
-    ]
-  },
-  {
-    "slug": "mississippi",
-    "name": "Mississippi",
-    "abbreviation": "MS",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax"
-    ]
-  },
-  {
-    "slug": "nebraska",
-    "name": "Nebraska",
-    "abbreviation": "NE",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax",
-      "inheritance-tax"
-    ]
-  },
-  {
-    "slug": "new-mexico",
-    "name": "New Mexico",
-    "abbreviation": "NM",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax"
-    ]
-  },
-  {
-    "slug": "idaho",
-    "name": "Idaho",
-    "abbreviation": "ID",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax"
-    ]
-  },
-  {
-    "slug": "west-virginia",
-    "name": "West Virginia",
-    "abbreviation": "WV",
-    "availableTaxTypes": [
-      "sales-tax",
-      "capital-gains",
-      "gas-tax",
-      "property-tax"
-    ]
-  },
-  {
-    "slug": "hawaii",
-    "name": "Hawaii",
-    "abbreviation": "HI",
     "availableTaxTypes": [
       "sales-tax",
       "capital-gains",
@@ -427,14 +211,15 @@
     ]
   },
   {
-    "slug": "connecticut",
-    "name": "Connecticut",
-    "abbreviation": "CT",
+    "slug": "maryland",
+    "name": "Maryland",
+    "abbreviation": "MD",
     "availableTaxTypes": [
       "sales-tax",
       "capital-gains",
       "gas-tax",
-      "property-tax"
+      "property-tax",
+      "inheritance-tax"
     ]
   },
   {
@@ -449,9 +234,131 @@
     ]
   },
   {
-    "slug": "rhode-island",
-    "name": "Rhode Island",
-    "abbreviation": "RI",
+    "slug": "michigan",
+    "name": "Michigan",
+    "abbreviation": "MI",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "minnesota",
+    "name": "Minnesota",
+    "abbreviation": "MN",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "mississippi",
+    "name": "Mississippi",
+    "abbreviation": "MS",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "missouri",
+    "name": "Missouri",
+    "abbreviation": "MO",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "montana",
+    "name": "Montana",
+    "abbreviation": "MT",
+    "availableTaxTypes": [
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "nebraska",
+    "name": "Nebraska",
+    "abbreviation": "NE",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax",
+      "inheritance-tax"
+    ]
+  },
+  {
+    "slug": "nevada",
+    "name": "Nevada",
+    "abbreviation": "NV",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "new-hampshire",
+    "name": "New Hampshire",
+    "abbreviation": "NH",
+    "availableTaxTypes": [
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "new-jersey",
+    "name": "New Jersey",
+    "abbreviation": "NJ",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax",
+      "inheritance-tax",
+      "home-affordability"
+    ]
+  },
+  {
+    "slug": "new-mexico",
+    "name": "New Mexico",
+    "abbreviation": "NM",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "new-york",
+    "name": "New York",
+    "abbreviation": "NY",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "north-carolina",
+    "name": "North Carolina",
+    "abbreviation": "NC",
     "availableTaxTypes": [
       "sales-tax",
       "capital-gains",
@@ -471,6 +378,72 @@
     ]
   },
   {
+    "slug": "ohio",
+    "name": "Ohio",
+    "abbreviation": "OH",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "oklahoma",
+    "name": "Oklahoma",
+    "abbreviation": "OK",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "oregon",
+    "name": "Oregon",
+    "abbreviation": "OR",
+    "availableTaxTypes": [
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "pennsylvania",
+    "name": "Pennsylvania",
+    "abbreviation": "PA",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax",
+      "inheritance-tax"
+    ]
+  },
+  {
+    "slug": "rhode-island",
+    "name": "Rhode Island",
+    "abbreviation": "RI",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "south-carolina",
+    "name": "South Carolina",
+    "abbreviation": "SC",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
     "slug": "south-dakota",
     "name": "South Dakota",
     "abbreviation": "SD",
@@ -482,9 +455,32 @@
     ]
   },
   {
-    "slug": "wyoming",
-    "name": "Wyoming",
-    "abbreviation": "WY",
+    "slug": "tennessee",
+    "name": "Tennessee",
+    "abbreviation": "TN",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "texas",
+    "name": "Texas",
+    "abbreviation": "TX",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax",
+      "home-affordability"
+    ]
+  },
+  {
+    "slug": "utah",
+    "name": "Utah",
+    "abbreviation": "UT",
     "availableTaxTypes": [
       "sales-tax",
       "capital-gains",
@@ -504,12 +500,68 @@
     ]
   },
   {
-    "slug": "delaware",
-    "name": "Delaware",
-    "abbreviation": "DE",
+    "slug": "virginia",
+    "name": "Virginia",
+    "abbreviation": "VA",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "washington",
+    "name": "Washington",
+    "abbreviation": "WA",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "west-virginia",
+    "name": "West Virginia",
+    "abbreviation": "WV",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "wisconsin",
+    "name": "Wisconsin",
+    "abbreviation": "WI",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "wyoming",
+    "name": "Wyoming",
+    "abbreviation": "WY",
+    "availableTaxTypes": [
+      "sales-tax",
+      "capital-gains",
+      "gas-tax",
+      "property-tax"
+    ]
+  },
+  {
+    "slug": "dc",
+    "name": "District of Columbia",
+    "abbreviation": "DC",
     "availableTaxTypes": [
       "capital-gains",
-      "gas-tax"
+      "gas-tax",
+      "property-tax"
     ]
   }
 ]

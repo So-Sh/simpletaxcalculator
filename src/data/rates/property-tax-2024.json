@@ -2,11 +2,11 @@
   "lastUpdated": "August 2026",
   "dataAsOf": "2024 (ACS 1-year estimates)",
   "officialSourceUrl": "https://taxfoundation.org/data/all/state/property-taxes-by-state-county/",
-  "officialSourceLabel": "Tax Foundation — \"Property Taxes by State and County, 2026\" by Janelle Fritts",
+  "officialSourceLabel": "Tax Foundation \u2014 \"Property Taxes by State and County, 2026\" by Janelle Fritts",
   "secondarySourceUrl": "https://www.census.gov/programs-surveys/acs",
-  "secondarySourceLabel": "U.S. Census Bureau — American Community Survey (underlying data, tables B25103, B25082, B25090)",
+  "secondarySourceLabel": "U.S. Census Bureau \u2014 American Community Survey (underlying data, tables B25103, B25082, B25090)",
   "notes": {
-    "medianEffectiveRate": "The median effective property tax rate paid by owner-occupied households in this county, calculated as total real estate taxes paid divided by total home value (US Census Bureau, 2024 American Community Survey). This is an empirical median across actual homeowner-reported tax bills, not a statutory mill rate — it excludes property taxes paid by businesses, renters, and others, and actual bills vary by assessed value, exemptions, and local levies.",
+    "medianEffectiveRate": "The median effective property tax rate paid by owner-occupied households in this county, calculated as total real estate taxes paid divided by total home value (US Census Bureau, 2024 American Community Survey). This is an empirical median across actual homeowner-reported tax bills, not a statutory mill rate \u2014 it excludes property taxes paid by businesses, renters, and others, and actual bills vary by assessed value, exemptions, and local levies.",
     "medianTaxPaid": "Median annual property tax amount actually paid by owner-occupied households in this county, in dollars, per the 2024 ACS.",
     "isFloorValue": "When true, the Census/Tax Foundation data top-codes this county's median tax paid at $199, meaning the true figure is 'less than $200' rather than a precise number. Render as 'Less than $200', not '$199'.",
     "pctChangeInflationAdjusted": "Inflation-adjusted percent change in property taxes paid between 2023 and 2024. Null when Tax Foundation reported the value as n/a, typically due to small sample sizes in low-population counties.",
@@ -2679,7 +2679,7 @@
       ]
     },
     {
-      "slug": "district-of-columbia",
+      "slug": "dc",
       "name": "District of Columbia",
       "abbreviation": "DC",
       "customIntro": "",
@@ -14830,7 +14830,7 @@
         },
         {
           "fips": "35013",
-          "name": "Doña Ana County",
+          "name": "Do\u00f1a Ana County",
           "medianTaxPaid": 1480,
           "isFloorValue": false,
           "medianEffectiveRate": 0.0064,

@@ -1,0 +1,7 @@
+Reason,Source,Validation,Pages
+Crawled - currently not indexed,Google systems,Failed,27
+Not found (404),Website,Not Started,8
+Duplicate without user-selected canonical,Website,Not Started,6
+Server error (5xx),Website,Not Started,1
+Page with redirect,Website,Not Started,1
+Discovered - currently not indexed,Google systems,Passed,11

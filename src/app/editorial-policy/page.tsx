@@ -2,9 +2,10 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Editorial Policy — Simple Tax Calculator',
+  title: 'Editorial Policy',
   description:
     'How Simple Tax Calculator collects, reviews, validates, and maintains tax rate data. Our editorial standards, update policy, and correction process.',
+  alternates: { canonical: '/editorial-policy' },
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {

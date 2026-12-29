@@ -2,7 +2,6 @@
 
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Script from 'next/script'
 import Link from 'next/link'
 import ToolPageLayout from '@/components/layout/ToolPageLayout'
 import InheritanceTaxCalculator from '@/components/tax/InheritanceTaxCalculator'
@@ -22,7 +21,7 @@ interface Props {
 }
 
 // IMPORTANT: only generates pages for the 5 real inheritance-tax states.
-// We deliberately do NOT build a page for every state — see CLAUDE.md
+// We deliberately do NOT build a page for every state — see AGENTS.md
 // "Tax types — current status" for the duplicate-content rationale. The
 // other ~44 states are covered by the single comparison section on the
 // /inheritance-tax pillar page instead.
@@ -36,8 +35,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!stateData) return {}
 
   return {
-    title: `${stateData.name} Inheritance Tax Calculator 2026 — simpletaxcalculator.app`,
+    title: `${stateData.name} Inheritance Tax Calculator 2026`,
     description: `Calculate ${stateData.name} inheritance tax by beneficiary class. ${stateData.name} is one of only 5 US states with an inheritance tax. Rates, exemptions, and examples updated for 2026.`,
+    alternates: { canonical: `/${slug}/inheritance-tax` },
   }
 }
 
@@ -61,7 +61,7 @@ export default async function StateInheritanceTaxPage({ params }: Props) {
   const taxableClasses = stateData.beneficiaryClasses.filter((bc) => bc.rate !== 0)
 
   // State-specific FAQs — every page covers the federal estate tax layer too,
-  // per CLAUDE.md's content requirement for inheritance-tax pages.
+  // per AGENTS.md's content requirement for inheritance-tax pages.
   const stateFaqs = [
     {
       question: `What is the inheritance tax rate in ${stateData.name}?`,
@@ -113,10 +113,8 @@ export default async function StateInheritanceTaxPage({ params }: Props) {
 
   return (
     <>
-      <Script id="schema-webapp" type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
-      <Script id="schema-faq" type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
+      <script id="schema-webapp" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+      <script id="schema-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
 
       <ToolPageLayout>
 

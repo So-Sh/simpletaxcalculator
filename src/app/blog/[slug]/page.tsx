@@ -101,9 +101,35 @@ export default async function BlogPostPage({ params }: PageProps) {
   // byline carries real E-E-A-T weight (FCCA credentials for Talha, data
   // research scope for Ray) rather than just a plain name string.
   const author = fm.author ? getAuthor(fm.author) : null
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: fm.title,
+    description: fm.description,
+    image: fm.ogImage ? `https://simpletaxcalculator.app${fm.ogImage}` : 'https://simpletaxcalculator.app/og-image.png',
+    datePublished: fm.publishedAt,
+    dateModified: fm.updatedAt || fm.publishedAt,
+    author: author
+      ? { '@type': 'Person', name: author.name, url: `https://simpletaxcalculator.app/authors/${author.slug}` }
+      : { '@type': 'Organization', name: 'Simple Tax Calculator' },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Kobina AB',
+      logo: { '@type': 'ImageObject', url: 'https://simpletaxcalculator.app/logo-512.png' },
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': fm.canonicalUrl || `https://simpletaxcalculator.app/blog/${slug}`,
+    },
+  }
 
   return (
     <div className="min-h-screen bg-bg">
+      <script
+        id="schema-article"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c') }}
+      />
       <article className="max-w-2xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
 
         {/* Meta header */}

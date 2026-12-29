@@ -1,7 +1,6 @@
 // app/[state]/home-affordability/page.tsx
 
 import type { Metadata } from 'next'
-import Script from 'next/script'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import ToolPageLayout from '@/components/layout/ToolPageLayout'
@@ -28,7 +27,7 @@ interface PageParams {
 export async function generateStaticParams() {
     // Gated by states-index.json's availableTaxTypes, same as every other
     // tax-type pillar — a state only appears here once deliberately flagged
-    // as ready, per CLAUDE.md's "never list a tax type as available if the
+    // as ready, per AGENTS.md's "never list a tax type as available if the
     // data object is incomplete" rule.
     return getAllHomeAffordabilityStates().map((s) => ({ state: s.slug }))
 }
@@ -44,6 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<PageParams>
     return {
         title,
         description,
+        alternates: { canonical: `/${state}/home-affordability` },
         openGraph: { title, description },
     }
 }
@@ -98,12 +98,9 @@ export default async function StateHomeAffordabilityPage({ params }: { params: P
 
     return (
         <>
-            <Script id="schema-webapp" type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
-            <Script id="schema-faq" type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
-            <Script id="schema-breadcrumb" type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchemaData) }} />
+            <script id="schema-webapp" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+            <script id="schema-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
+            <script id="schema-breadcrumb" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchemaData) }} />
 
             <ToolPageLayout>
 

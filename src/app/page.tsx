@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: 'Simple Tax Calculator — Free US Tax Tools 2026',
   description:
     'Free US tax calculators for sales tax, property tax, inheritance tax, gas tax, and self-employment tax. State-specific rates updated for 2026. No signup required.',
+  alternates: { canonical: '/' },
 }
 
 // ---------------------------------------------------------------------------

@@ -199,7 +199,7 @@ def to_rounded_dollars_or_none(raw: str | None) -> float | None:
     ZHVI ships with sub-cent decimal precision (e.g. 296380.7820668407),
     which is spurious — the underlying model isn't accurate to the cent.
     Round to the nearest whole dollar so the JSON doesn't imply false
-    precision (same principle CLAUDE.md applies elsewhere to derived data).
+    precision (same principle AGENTS.md applies elsewhere to derived data).
     """
     value = to_float_or_none(raw)
     return None if value is None else round(value)
@@ -322,7 +322,7 @@ def convert(input_path: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
         print(
             f"Note: {missing_latest} of {len(counties)} counties have no "
             f"ZHVI value for {latest_col} — written as null "
-            f"(render as 'Data not available', per CLAUDE.md).",
+            f"(render as 'Data not available', per AGENTS.md).",
             file=sys.stderr,
         )
 
@@ -350,7 +350,7 @@ def build_county_index(
     This function only knows state, SizeRank, and county name — it does NOT
     know whether a state's property-tax page exists, whether Ahrefs demand
     clears the agreed threshold, or whether the SERP has been checked. Those
-    are the actual publishing-eligibility gates (see CLAUDE.md's rollout
+    are the actual publishing-eligibility gates (see AGENTS.md's rollout
     phasing) and are handled outside this data-conversion script. Treat this
     output as "candidates for the next batch," not "approved for publish."
     """

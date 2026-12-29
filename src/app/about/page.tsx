@@ -3,9 +3,10 @@ import Link from 'next/link'
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: 'About Us — Simple Tax Calculator',
+  title: 'About Us',
   description:
     'Simple Tax Calculator is an independent US tax tools platform operated by Kobina AB. Learn about our team, editorial process, and how our calculators are built.',
+  alternates: { canonical: '/about' },
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {

@@ -1,7 +1,6 @@
 // app/property-tax/page.tsx
 
 import type { Metadata } from 'next'
-import Script from 'next/script'
 import Link from 'next/link'
 import ToolPageLayout from '@/components/layout/ToolPageLayout'
 import PropertyTaxEstimator from '@/components/tax/PropertyTaxEstimator'
@@ -19,6 +18,7 @@ export const metadata: Metadata = {
     title: 'Property Tax Estimator 2026 — All 50 States by County',
     description:
         'Estimate property tax by county for any US state, based on US Census Bureau median effective rates. Updated August 2026.',
+    alternates: { canonical: '/property-tax' },
     openGraph: {
         title: 'Property Tax Estimator 2026 — All 50 States by County',
         description: 'Free property tax estimator using Census ACS county-level data. All 50 states.',
@@ -68,10 +68,8 @@ export default function PropertyTaxPillarPage() {
 
     return (
         <>
-            <Script id="schema-webapp" type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
-            <Script id="schema-faq" type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
+            <script id="schema-webapp" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+            <script id="schema-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
 
             <ToolPageLayout>
 

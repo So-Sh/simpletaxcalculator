@@ -5,7 +5,7 @@
 // DisclaimerBanner because this estimator draws on several sourced
 // assumptions rather than one official rate — each needs its own
 // attribution and its own "this is an assumption, not a county-specific
-// figure" label, per CLAUDE.md's wording rules for this feature.
+// figure" label, per AGENTS.md's wording rules for this feature.
 
 interface AssumptionsBannerProps {
     mortgageRate: number

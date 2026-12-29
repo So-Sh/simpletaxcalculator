@@ -1,5 +1,5 @@
 TEAM.md — Team Bios & Byline Rules for simpletaxcalculator.app
-Companion to CLAUDE.md and CONTENT.md. This file is the source of truth for team bios (used on /about and /team pages) and the E-E-A-T rationale behind who writes what. Update CONTENT.md's author-assignment section if anything here changes.
+Companion to AGENTS.md and CONTENT.md. This file is the source of truth for team bios (rendered on /about and /authors/[slug] pages) and the E-E-A-T rationale behind who writes what. Update CONTENT.md's author-assignment section if anything here changes.
 
 Talha Mansoor, FCCA
 Title: Lead Financial Reviewer

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Script from 'next/script'
 import Link from 'next/link'
 import ToolPageLayout from '@/components/layout/ToolPageLayout'
 import GasTaxCalculator from '@/components/tax/GasTaxCalculator'
@@ -15,6 +14,7 @@ export const metadata: Metadata = {
     title: 'Gas Tax Calculator 2026 — Federal + All 50 States',
     description:
         'Calculate gas tax per gallon and per fill-up for all 50 US states. Federal rate 18.4¢/gal + state combined rates from 9.0¢ (Alaska) to 70.9¢ (California). Updated August 2026.',
+    alternates: { canonical: '/gas-tax' },
     openGraph: {
         title: 'Gas Tax Calculator 2026 — Federal + All 50 States',
         description: 'Free gas tax calculator. Federal 18.4¢/gal + every state rate. Updated 2026.',
@@ -27,7 +27,6 @@ const FEDERAL_DIESEL_COMBINED = 24.4 + 0.1
 const RELATED_TOOLS = [
     { label: 'Sales Tax Calculator', href: '/sales-tax' },
     { label: 'Capital Gains Calculator', href: '/capital-gains' },
-    { label: 'Self-Employment Tax Calculator', href: '/self-employment-tax' },
     { label: 'Inheritance Tax Calculator', href: '/inheritance-tax' },
 ]
 
@@ -45,10 +44,8 @@ export default function GasTaxPillarPage() {
 
     return (
         <>
-            <Script id="schema-webapp" type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
-            <Script id="schema-faq" type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
+            <script id="schema-webapp" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+            <script id="schema-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
 
             <ToolPageLayout>
 

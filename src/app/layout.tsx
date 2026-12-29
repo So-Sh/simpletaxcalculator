@@ -57,9 +57,33 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
+  const siteSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        name: 'Simple Tax Calculator',
+        url: 'https://simpletaxcalculator.app',
+        publisher: { '@type': 'Organization', name: 'Kobina AB' },
+      },
+      {
+        '@type': 'Organization',
+        name: 'Kobina AB',
+        url: 'https://simpletaxcalculator.app',
+        logo: 'https://simpletaxcalculator.app/logo-512.png',
+        founder: { '@type': 'Person', name: 'Saeed Davari' },
+      },
+    ],
+  }
+
   return (
     <html lang="en" className={inter.variable}>
       <head>
+        <script
+          id="schema-site"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }}
+        />
         <Script
           id="mediavine-script-wrapper"
           src="https://scripts.scriptwrapper.com/tags/f8631653-1135-4909-abd7-137716619448.js"

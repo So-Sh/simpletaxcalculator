@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Script from 'next/script'
 import Link from 'next/link'
 import ToolPageLayout from '@/components/layout/ToolPageLayout'
 import CapitalGainsCalculator from '@/components/tax/CapitalGainsCalculator'
@@ -34,8 +33,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : `up to ${(stateData.topRate * 100).toFixed(2)}% state rate`
 
   return {
-    title: `${stateData.name} Capital Gains Tax Calculator 2026 — simpletaxcalculator.app`,
+    title: `${stateData.name} Capital Gains Tax Calculator 2026`,
     description: `Calculate capital gains tax in ${stateData.name} for 2026. ${stateData.name} has ${rateStr}. Includes 2026 federal brackets, NIIT, and ${stateData.name}-specific rules.`,
+    alternates: { canonical: `/${slug}/capital-gains` },
   }
 }
 
@@ -83,15 +83,12 @@ export default async function StateCapitalGainsPage({ params }: Props) {
     { label: `${stateName} Sales Tax Calculator`, href: `/${slug}/sales-tax` },
     { label: 'Capital Gains Calculator — All States', href: '/capital-gains' },
     { label: 'Property Tax Estimator', href: '/property-tax' },
-    { label: 'Self-Employment Tax Calculator', href: '/self-employment-tax' },
   ]
 
   return (
     <>
-      <Script id="schema-webapp" type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
-      <Script id="schema-faq" type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
+      <script id="schema-webapp" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+      <script id="schema-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
 
       <ToolPageLayout>
         <p className="text-xs text-muted">

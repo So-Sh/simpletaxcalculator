@@ -49,7 +49,7 @@ STATE_INFO = {
     "Colorado": ("colorado", "CO"),
     "Connecticut": ("connecticut", "CT"),
     "Delaware": ("delaware", "DE"),
-    "District of Columbia": ("district-of-columbia", "DC"),
+    "District of Columbia": ("dc", "DC"),
     "Florida": ("florida", "FL"),
     "Georgia": ("georgia", "GA"),
     "Hawaii": ("hawaii", "HI"),

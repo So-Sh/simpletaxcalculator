@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Script from 'next/script'
 import Link from 'next/link'
 import ToolPageLayout from '@/components/layout/ToolPageLayout'
 import TaxCalculator from '@/components/tax/TaxCalculator'
@@ -15,6 +14,7 @@ export const metadata: Metadata = {
     title: 'Sales Tax Calculator 2026 — All US States',
     description:
         'Free sales tax calculator for all 50 US states. Instant results with state and local combined rates, county breakdowns, and real purchase examples. Rates updated for 2026.',
+    alternates: { canonical: '/sales-tax' },
     openGraph: {
         title: 'Sales Tax Calculator 2026 — All US States',
         description:
@@ -100,23 +100,15 @@ const NO_TAX_STATES = [
 // ---------------------------------------------------------------------------
 
 export default function SalesTaxPillarPage() {
-    const states = getAllStates()
+    const states = getAllStates().filter((s) => s.availableTaxTypes.includes('sales-tax'))
 
     const appSchema = webApplicationSchema('Sales Tax Calculator — All US States')
     const faqSchemaData = faqSchema(FAQS)
 
     return (
         <>
-            <Script
-                id="schema-webapp"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }}
-            />
-            <Script
-                id="schema-faq"
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }}
-            />
+            <script id="schema-webapp" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+            <script id="schema-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
 
             <ToolPageLayout>
 

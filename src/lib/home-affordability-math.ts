@@ -2,7 +2,7 @@
 //
 // Pure calculation core for the Home Affordability Estimator. Deliberately
 // has zero knowledge of Zillow/ZHVI, React, or any data file — it's just
-// the algebra from CLAUDE.md's "Core model: income in, price out" section,
+// the algebra from AGENTS.md's "Core model: income in, price out" section,
 // exposed as plain, synchronous, side-effect-free functions so it can be
 // unit-tested in complete isolation from the UI and from any data source.
 //
@@ -11,7 +11,7 @@
 //   T = property-tax rate     I = insurance %            M = PMI % of loan
 //   A = annual income         d = DTI / housing-cost ratio (0.28)
 //
-// PMI is applied only when D < 0.20, per CLAUDE.md ("What not to build":
+// PMI is applied only when D < 0.20, per AGENTS.md ("What not to build":
 // never extrapolate PMI beyond the 20%/10% down-payment toggle).
 
 export interface AffordabilityAssumptions {
@@ -81,7 +81,7 @@ function assertValidInputs(assumptions: AffordabilityAssumptions, downPaymentPct
  * Since tax, insurance, and PMI are all proportional to P (or to the loan
  * amount, itself proportional to P), the whole equation is linear in P —
  * this is what makes both directions solvable algebraically with no
- * iteration. See CLAUDE.md: "solve algebraically... only revisit this if a
+ * iteration. See AGENTS.md: "solve algebraically... only revisit this if a
  * future assumption introduces genuine non-linearity."
  */
 function monthlyCostCoefficient(assumptions: AffordabilityAssumptions, downPaymentPct: number): number {
@@ -149,7 +149,7 @@ export function solveAffordablePrice(
  * Secondary/benchmark calculation: a known home price -> required annual
  * income. Used to answer "what income would a household need for the
  * county's typical (ZHVI) home" — price is already known here, never solved
- * for. See CLAUDE.md: "ZHVI is a benchmark for comparison, never an input
+ * for. See AGENTS.md: "ZHVI is a benchmark for comparison, never an input
  * to the primary affordability calculation."
  */
 export function requiredIncomeForPrice(

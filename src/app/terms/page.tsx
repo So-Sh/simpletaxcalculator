@@ -4,9 +4,10 @@ import Link from 'next/link'
 import { PolicyLayout, PolicySection, PolicyBulletList } from '@/components/ui/PolicyLayout'
 
 export const metadata: Metadata = {
-  title: 'Terms of Service — simpletaxcalculator.app',
+  title: 'Terms of Service',
   description:
     'Terms of Service governing your use of the simpletaxcalculator.app platform and calculators.',
+  alternates: { canonical: '/terms' },
 }
 
 export default function TermsOfServicePage() {

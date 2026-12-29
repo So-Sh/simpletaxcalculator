@@ -19,13 +19,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
 
     return {
-        title: `${author.name} — Simple Tax Calculator`,
+        title: author.name,
         description: author.shortBio,
         alternates: {
             canonical: `https://simpletaxcalculator.app/authors/${author.slug}`,
         },
         openGraph: {
-            title: `${author.name} — Simple Tax Calculator`,
+            title: author.name,
             description: author.shortBio,
             url: `https://simpletaxcalculator.app/authors/${author.slug}`,
             type: 'profile',

@@ -6,9 +6,10 @@ import { getAuthor } from '@/lib/authors'
 import postsData from '@/generated/blog-posts.json'
 
 export const metadata: Metadata = {
-  title: 'Tax Insights  — simpletaxcalculator.app',
+  title: 'Tax Insights',
   description:
     'Original research and clear explainers on sales tax, property tax, inheritance tax, and more. Sourced from official state and federal data.',
+  alternates: { canonical: '/blog' },
 }
 
 interface PostSummary {

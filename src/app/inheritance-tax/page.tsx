@@ -1,7 +1,6 @@
 // app/inheritance-tax/page.tsx
 
 import type { Metadata } from 'next'
-import Script from 'next/script'
 import Link from 'next/link'
 import ToolPageLayout from '@/components/layout/ToolPageLayout'
 import InheritanceTaxCalculator from '@/components/tax/InheritanceTaxCalculator'
@@ -15,6 +14,7 @@ export const metadata: Metadata = {
   title: 'Inheritance Tax Calculator 2026 — All 5 States + Federal Estate Tax',
   description:
     'Calculate inheritance tax for Pennsylvania, New Jersey, Kentucky, Nebraska, and Maryland — the only 5 US states with an inheritance tax. Plus federal estate tax for every state. Updated August 2026.',
+  alternates: { canonical: '/inheritance-tax' },
   openGraph: {
     title: 'Inheritance Tax Calculator 2026 — All 5 States + Federal Estate Tax',
     description: 'Free inheritance tax calculator covering all 5 inheritance-tax states and federal estate tax.',
@@ -60,10 +60,8 @@ export default function InheritanceTaxPillarPage() {
 
   return (
     <>
-      <Script id="schema-webapp" type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
-      <Script id="schema-faq" type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
+      <script id="schema-webapp" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+      <script id="schema-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
 
       <ToolPageLayout>
 
@@ -125,7 +123,7 @@ export default function InheritanceTaxPillarPage() {
         </div>
 
         {/* Every other state — single section, NOT 44 separate pages.
-            See CLAUDE.md "Tax types — current status" for the duplicate-content
+            See AGENTS.md "Tax types — current status" for the duplicate-content
             rationale behind this decision. */}
         <div className="tool-card">
           <h2 className="text-base font-semibold text-primary mb-1">

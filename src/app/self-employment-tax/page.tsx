@@ -1,5 +1,11 @@
+import type { Metadata } from 'next'
 import ToolPageLayout from '@/components/layout/ToolPageLayout'
 import ComingSoon from '@/components/ui/ComingSoon'
+
+export const metadata: Metadata = {
+    title: 'Self-Employment Tax Calculator',
+    robots: { index: false, follow: true },
+}
 
 
 export default function GasTaxPillarPage() {

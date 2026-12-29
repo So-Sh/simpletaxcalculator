@@ -6,7 +6,7 @@
 // component that's allowed to know about Zillow — HomeAffordabilityCalculator
 // itself stays ignorant of it. Renders the calculator once for user income,
 // then reuses the pure math module directly (not the calculator component)
-// for the reverse ZHVI-benchmark calculation, per CLAUDE.md's architecture:
+// for the reverse ZHVI-benchmark calculation, per AGENTS.md's architecture:
 //
 //   HomeAffordabilityCalculator (pure math, no Zillow knowledge)
 //           |
@@ -116,7 +116,7 @@ export default function CountyAffordabilityContent({ county, assumptions }: Coun
                 }}
             />
 
-            {/* Benchmark — never framed as an affordability threshold, per CLAUDE.md wording rules */}
+            {/* Benchmark — never framed as an affordability threshold, per AGENTS.md wording rules */}
             <div className="tool-card">
                 <h2 className="text-base font-semibold text-primary mb-1">
                     Compared with {county.countyName}&apos;s typical home value
@@ -170,7 +170,7 @@ export default function CountyAffordabilityContent({ county, assumptions }: Coun
                 </div>
             )}
 
-            {/* Property tax cross-link — see CLAUDE.md: link to the per-county URL once it exists */}
+            {/* Property tax cross-link — see AGENTS.md: link to the per-county URL once it exists */}
             <div className="tool-card">
                 <h2 className="text-base font-semibold text-primary mb-1">
                     {county.countyName} property taxes

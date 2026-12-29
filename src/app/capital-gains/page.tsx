@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Script from 'next/script'
 import Link from 'next/link'
 import ToolPageLayout from '@/components/layout/ToolPageLayout'
 import CapitalGainsCalculator from '@/components/tax/CapitalGainsCalculator'
@@ -17,6 +16,7 @@ export const metadata: Metadata = {
     title: 'Capital Gains Tax Calculator 2026 — Federal + All 50 States',
     description:
         'Calculate federal and state capital gains tax for 2026. Covers long-term and short-term rates, NIIT, all 50 states. Updated for IRS Rev. Proc. 2025-32.',
+    alternates: { canonical: '/capital-gains' },
     openGraph: {
         title: 'Capital Gains Tax Calculator 2026 — Federal + All 50 States',
         description:
@@ -70,10 +70,8 @@ export default function CapitalGainsPillarPage() {
 
     return (
         <>
-            <Script id="schema-webapp" type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
-            <Script id="schema-faq" type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
+            <script id="schema-webapp" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+            <script id="schema-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
 
             <ToolPageLayout>
 

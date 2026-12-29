@@ -2,7 +2,6 @@
 
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Script from 'next/script'
 import Link from 'next/link'
 import ToolPageLayout from '@/components/layout/ToolPageLayout'
 import PropertyTaxEstimator from '@/components/tax/PropertyTaxEstimator'
@@ -34,10 +33,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const range = getStateRateRange(stateData)
 
   return {
-    title: `${stateData.name} Property Tax Estimator 2026 — simpletaxcalculator.app`,
+    title: `${stateData.name} Property Tax Estimator 2026`,
     description: `Estimate ${stateData.name} property tax by county. Effective rates range from ${range.lowest ? (range.lowest.medianEffectiveRate * 100).toFixed(2) + '%' : 'N/A'
       } to ${range.highest ? (range.highest.medianEffectiveRate * 100).toFixed(2) + '%' : 'N/A'
       } based on US Census data. Covers ${stateData.countyCount} counties.`,
+    alternates: { canonical: `/${slug}/property-tax` },
   }
 }
 
@@ -113,10 +113,8 @@ export default async function StatePropertyTaxPage({ params }: Props) {
 
   return (
     <>
-      <Script id="schema-webapp" type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
-      <Script id="schema-faq" type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
+      <script id="schema-webapp" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+      <script id="schema-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }} />
 
       <ToolPageLayout>
 

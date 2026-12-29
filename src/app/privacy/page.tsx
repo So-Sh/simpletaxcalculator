@@ -4,9 +4,10 @@ import Link from 'next/link'
 import { PolicyLayout, PolicySection, PolicyBulletList } from '@/components/ui/PolicyLayout'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — simpletaxcalculator.app',
+  title: 'Privacy Policy',
   description:
     'Learn how simpletaxcalculator.app collects, uses, and protects information, including cookies, analytics, and advertising technologies.',
+  alternates: { canonical: '/privacy' },
 }
 
 export default function PrivacyPolicyPage() {

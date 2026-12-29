@@ -14,7 +14,7 @@ import mortgageAssumptions from '@/data/mortgage-assumptions.json'
 import statesIndex from '@/data/meta/states-index.json'
 import countyIndex from '@/data/meta/home-affordability-counties-index.json'
 // ASSUMPTION: I don't have your actual property-tax.json / lib/property-tax.ts
-// source, so this shape is inferred from CLAUDE.md's documented all-states
+// source, so this shape is inferred from AGENTS.md's documented all-states
 // pattern (states[].counties[] with per-county numeric fields, keyed by
 // FIPS). Adjust the field name below (medianEffectiveRate) and the import
 // path if your real file differs.

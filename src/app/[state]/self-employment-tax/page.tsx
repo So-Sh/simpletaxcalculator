@@ -18,8 +18,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!meta) return {}
 
   return {
-    title: `${meta.name} Self-Employment Tax Calculator 2026 — simpletaxcalculator.app`,
+    title: `${meta.name} Self-Employment Tax Calculator 2026`,
     description: `${meta.name} self-employment tax calculator coming soon. Estimate SE tax and quarterly estimated payments for freelancers and small business owners.`,
+    robots: { index: false, follow: true },
   }
 }
 

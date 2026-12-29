@@ -133,7 +133,7 @@ export function calculateInheritanceTax(
   // KY Class B/C only provide a rateRange in this dataset (a true graduated schedule
   // wasn't captured per-tier) — fall back to the midpoint as a clearly-labeled estimate.
   // Callers should prefer showing the range to the user rather than relying solely on
-  // this single number; see PropertyTax-style "estimate" framing in CLAUDE.md.
+  // this single number; see PropertyTax-style "estimate" framing in AGENTS.md.
   if (beneficiaryClass.rateRange) {
     const midRate = (beneficiaryClass.rateRange.min + beneficiaryClass.rateRange.max) / 2
     return taxableAmount * midRate
@@ -143,7 +143,7 @@ export function calculateInheritanceTax(
 }
 
 // Computes federal estate tax owed, given a total estate value and filing status.
-// Per CLAUDE.md's Calculator vs Estimator rule, this is presented as an estimate in the
+// Per AGENTS.md's Calculator vs Estimator rule, this is presented as an estimate in the
 // UI even though the math is exact, because most callers won't know their exact taxable
 // estate value (after deductions) — the formula itself is precise once given a clean input.
 export function calculateFederalEstateTax(
